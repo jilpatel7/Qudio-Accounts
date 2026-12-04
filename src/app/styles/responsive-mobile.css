@@ -1,0 +1,576 @@
+@layer responsive {
+  @media (max-width: 760px) {
+    .mobile-nav:not([hidden]) {
+      display: block;
+    }
+    html {
+      scroll-padding-top: 110px;
+    }
+    .wrap {
+      width: calc(100% - 40px);
+    }
+    .header {
+      width: calc(100% - 32px);
+      top: 14px;
+      height: 70px;
+      border-radius: 16px;
+      padding: 12px 17px;
+    }
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .header-actions {
+      gap: 1px;
+    }
+    .header .brand {
+      font-size: 1.125rem;
+    }
+    .header .brand svg {
+      width: 24px;
+      height: 24px;
+    }
+    .brand {
+      gap: 9px;
+    }
+    .motion-toggle {
+      width: 40px;
+    }
+    .hero {
+      min-height: 780px;
+      min-height: max(740px, 92svh);
+      padding: 160px 20px 130px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 4.2rem);
+      letter-spacing: -0.06em;
+    }
+    .hero-content {
+      margin-top: 0;
+    }
+    .hero-content > p {
+      font-size: 0.9375rem;
+      line-height: 1.85;
+      margin-top: 24px;
+    }
+    .hero-brand {
+      font-size: 0.875rem;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      margin-top: 28px;
+    }
+    .hero-for {
+      margin-top: 54px;
+      font-size: 0.6875rem;
+    }
+    .hero-bottom {
+      left: 24px;
+      right: 24px;
+      font-size: 0.5rem;
+      bottom: 26px;
+    }
+    .hero-bottom > span:last-child {
+      display: none;
+    }
+    .hero-bottom .scroll-cue {
+      position: absolute;
+      left: calc(50% - 11px);
+      bottom: 0;
+    }
+    .ribbon-field {
+      opacity: 0.52;
+      transform: translate(-49%, -50%) rotate(-40deg) scale(0.78);
+    }
+    .hero .ribbon-fog {
+      background:
+        radial-gradient(ellipse at 50% 48%, #fafbfa8c 0%, #fafbfa10 60%),
+        linear-gradient(0deg, #fafbfa 0%, transparent 20%);
+    }
+    .module-rail .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      padding-block: 28px;
+      min-height: 0;
+    }
+    .rail-intro {
+      grid-column: span 2;
+      border-right: 0;
+      display: flex;
+      gap: 6px;
+      font-size: 0.8125rem;
+      padding: 0;
+      border-bottom: 1px solid #e8eee4;
+      padding-bottom: 17px;
+    }
+    .rail-intro br {
+      display: none;
+    }
+    .module-rail .wrap > span:not(.rail-intro) {
+      font-size: 0.8125rem;
+    }
+    .module-rail svg {
+      width: 18px;
+    }
+    .section {
+      padding-block: 72px;
+    }
+    .section-heading {
+      margin-bottom: 35px;
+    }
+    .section-heading h2 {
+      font-size: 2.65rem;
+    }
+    .section-heading p {
+      font-size: 0.9375rem;
+      margin-top: 19px;
+    }
+    .eyebrow {
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+    }
+    .section-heading .desktop-break {
+      display: none;
+    }
+    .product-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 4px;
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 20px;
+    }
+    .product-tabs button {
+      font-size: 0.8125rem;
+      padding: 11px 8px;
+      gap: 7px;
+      border-radius: 8px;
+    }
+    .product-tabs button svg {
+      width: 16px;
+    }
+    .showcase-frame {
+      padding: 6px;
+      border-radius: 13px;
+    }
+    .app-sidebar {
+      display: none;
+    }
+    .app-window {
+      border-radius: 8px;
+      min-height: 0;
+    }
+    .app-topbar {
+      height: 48px;
+      padding-inline: 16px;
+    }
+    .app-content {
+      padding: 23px 16px 17px;
+    }
+    .app-welcome h3 {
+      font-size: 1.2rem;
+    }
+    .app-welcome p {
+      font-size: 0.5rem;
+    }
+    .app-welcome div > span {
+      font-size: 0.6875rem;
+      max-width: 310px;
+      line-height: 1.6;
+    }
+    .app-stats {
+      gap: 8px;
+    }
+    .app-stats > div {
+      padding: 12px 10px;
+    }
+    .app-stats > div > span {
+      font-size: 0.5625rem;
+    }
+    .app-stats strong {
+      font-size: 1.55rem;
+    }
+    .app-work-grid table {
+      min-width: 450px;
+    }
+    td {
+      padding-block: 15px;
+    }
+    td strong {
+      font-size: 0.6875rem;
+    }
+    td small {
+      font-size: 0.5625rem;
+    }
+    td .status {
+      font-size: 0.5625rem;
+    }
+    .table-toolbar h4 {
+      font-size: 0.8125rem;
+    }
+    .app-footnote {
+      font-size: 0.5625rem;
+      line-height: 1.7;
+    }
+    .concept-note {
+      font-size: 0.6875rem;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+    .features-section {
+      padding-top: 60px;
+    }
+    .split-heading {
+      display: block;
+    }
+    .split-heading > p {
+      max-width: 420px;
+      margin-top: 22px;
+    }
+    .bento-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .feature-card {
+      padding: 30px 30px 0;
+      min-height: 440px;
+    }
+    .feature-copy h3 {
+      font-size: 1.7rem;
+    }
+    .feature-copy p {
+      font-size: 1rem;
+      max-width: 440px;
+    }
+    .icon-box {
+      margin-bottom: 20px;
+    }
+    .client-network {
+      max-width: 400px;
+      margin: 20px auto 0;
+      height: 205px;
+    }
+    .network-center {
+      left: 50%;
+      width: 145px;
+      top: 62px;
+    }
+    .network-node {
+      font-size: 0.75rem;
+      padding: 10px 13px;
+      gap: 8px;
+    }
+    .network-node svg {
+      width: 16px;
+    }
+    .node-contact {
+      left: 0;
+      top: 20px;
+    }
+    .node-service {
+      right: 0;
+      top: 21px;
+    }
+    .node-work {
+      right: 2px;
+      top: 141px;
+    }
+    .deadline-visual {
+      max-width: 440px;
+      margin: 30px auto 0;
+      padding-inline: 23px;
+    }
+    .calendar-heading > span {
+      font-size: 0.625rem;
+    }
+    .calendar-dates {
+      gap: 7px;
+    }
+    .calendar-dates span {
+      padding-inline: 6px;
+    }
+    .deadline-event strong {
+      font-size: 0.75rem;
+    }
+    .deadline-event small {
+      font-size: 0.625rem;
+    }
+    .event-date {
+      font-size: 0.5625rem;
+    }
+    .document-visual {
+      max-width: 420px;
+      margin: 33px auto 30px;
+    }
+    .document-request {
+      padding: 16px;
+      gap: 12px;
+    }
+    .document-request strong {
+      font-size: 0.8125rem;
+    }
+    .document-request small {
+      font-size: 0.625rem;
+    }
+    .document-request .status {
+      font-size: 0.625rem;
+      padding: 4px 8px;
+    }
+    .doc-symbol {
+      width: 40px;
+      height: 44px;
+    }
+    .doc-symbol svg {
+      width: 22px;
+    }
+    .team-visual {
+      max-width: 390px;
+      margin-inline: auto;
+      padding: 28px 10px 29px;
+    }
+    .team-task {
+      padding: 20px 22px;
+    }
+    .team-task h4 {
+      font-size: 0.9375rem;
+    }
+    .team-people > span:last-child {
+      font-size: 0.625rem;
+    }
+    .workflow-section {
+      padding-block: 72px;
+    }
+    .workflow-section .section-heading h2 {
+      font-size: 2.5rem;
+    }
+    .workflow-track {
+      grid-template-columns: 1fr;
+      gap: 31px;
+      max-width: 450px;
+      margin: 45px auto 0;
+    }
+    .workflow-track article {
+      padding-left: 82px;
+      min-height: 78px;
+    }
+    .workflow-track::before {
+      left: 27px;
+      right: auto;
+      top: 20px;
+      bottom: 70px;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(#8eab6d70, #8eab6d20);
+    }
+    .workflow-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+    }
+    .workflow-track h3 {
+      font-size: 1.125rem;
+      padding-top: 4px;
+    }
+    .workflow-track p {
+      font-size: 1rem;
+      max-width: 100%;
+      margin-top: 10px;
+    }
+    .workflow-footer {
+      display: block;
+      margin-top: 40px;
+      padding-top: 24px;
+      max-width: 450px;
+      margin-inline: auto;
+    }
+    .workflow-footer > span {
+      font-size: 0.75rem;
+      align-items: flex-start;
+      line-height: 1.8;
+    }
+    .workflow-footer svg {
+      margin-top: 2px;
+    }
+    .workflow-footer .text-link {
+      display: inline-block;
+      margin-top: 18px;
+      margin-left: 28px;
+    }
+    .billing-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .billing-copy h2 {
+      font-size: 2.65rem;
+    }
+    .billing-copy > p {
+      max-width: 500px;
+      font-size: 1rem;
+    }
+    .check-list {
+      font-size: 0.9375rem;
+      margin-block: 25px;
+    }
+    .billing-footnote {
+      max-width: 440px;
+    }
+    .invoice-stage {
+      min-height: 580px;
+      margin-top: 10px;
+    }
+    .invoice-sheet {
+      width: 350px;
+      padding: 28px;
+    }
+    .invoice-title h3 {
+      font-size: 1.7rem;
+    }
+    .invoice-line {
+      font-size: 0.75rem;
+    }
+    .invoice-parties strong {
+      font-size: 0.8125rem;
+    }
+    .invoice-total {
+      font-size: 0.8125rem;
+    }
+    .invoice-caption {
+      font-size: 0.625rem;
+    }
+    .invoice-paid {
+      font-size: 0.6875rem;
+    }
+    .invoice-balance {
+      font-size: 0.75rem;
+    }
+    .payment-toast {
+      right: 0;
+      bottom: 15px;
+      padding: 17px 21px;
+    }
+    .payment-toast strong {
+      font-size: 0.8125rem;
+    }
+    .payment-toast small {
+      font-size: 0.625rem;
+    }
+    .invoice-orbit {
+      width: 450px;
+      height: 450px;
+    }
+    .orbit-two {
+      width: 550px;
+      height: 550px;
+    }
+    .firm-cards {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .firm-cards article {
+      padding: 30px;
+    }
+    .firm-cards h3 {
+      font-size: 1.8rem;
+    }
+    .firm-cards p {
+      font-size: 1rem;
+      max-width: 500px;
+    }
+    .solo-visual,
+    .growing-visual {
+      margin-top: 30px;
+      margin-bottom: 12px;
+    }
+    .firm-type {
+      font-size: 0.625rem;
+    }
+    .firm-card-note {
+      font-size: 0.8125rem;
+    }
+    .portal-strip .wrap {
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .portal-icon {
+      width: 44px;
+      height: 53px;
+      border-radius: 12px;
+    }
+    .portal-icon svg {
+      width: 23px;
+    }
+    .portal-strip h3 {
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+    .portal-strip p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .portal-strip {
+      padding-block: 32px;
+    }
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .faq-grid .section-heading p {
+      font-size: 0.9375rem;
+    }
+    .faq-list summary {
+      font-size: 1rem;
+      padding-block: 23px;
+    }
+    .faq-list details > p {
+      font-size: 1rem;
+      padding-right: 15px;
+    }
+    .closing-section {
+      padding-block: 75px 85px;
+    }
+    .closing-section h2 {
+      font-size: 2.7rem;
+    }
+    .closing-section p {
+      font-size: 0.9375rem;
+      max-width: 330px;
+      margin-inline: auto;
+    }
+    .closing-section .button {
+      font-size: 0.8125rem;
+    }
+    .footer {
+      padding-top: 35px;
+    }
+    .footer-top {
+      flex-direction: column;
+      gap: 27px;
+      padding-bottom: 30px;
+    }
+    .footer-top nav {
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+    }
+    .footer-bottom {
+      flex-wrap: wrap;
+      font-size: 0.625rem;
+      gap: 14px;
+    }
+    .footer-bottom > span:nth-child(2) {
+      order: 3;
+      width: 100%;
+    }
+    .footer-bottom > a {
+      margin-left: auto;
+    }
+  }
+}

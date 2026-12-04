@@ -1,0 +1,27 @@
+{
+  "name": "ca-practice",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "https://registry.npmjs.org/next/-/next-16.4.0.tgz",
+    "react": "https://registry.npmjs.org/react/-/react-19.2.7.tgz",
+    "react-dom": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz",
+    "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.25.0.tgz"
+  },
+  "devDependencies": {
+    "typescript": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+    "@types/node": "https://registry.npmjs.org/@types/node/-/node-24.13.3.tgz",
+    "@types/react": "https://registry.npmjs.org/@types/react/-/react-19.2.18.tgz",
+    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz"
+  },
+  "overrides": {
+    "scheduler": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+    "@next/env": "https://registry.npmjs.org/@next/env/-/env-16.4.0.tgz",
+    "@next/swc-win32-x64-msvc": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.0.tgz"
+  }
+}
