@@ -4,9 +4,9 @@ Public marketing website for Qudio Accounts, a planned Indian CA firm management
 
 ## Current scope
 
-Responsive public website with a floating glass header, animated teal ribbon hero, keyboard-accessible product preview tabs, illustrated feature sections, a connected workflow, client billing overview, solo/team sections, client portal overview, and FAQs. Product illustrations use fictional data. There are no accounts, application workspace, client portal, uploads, payment processing, or stored customer records in this version.
+Responsive public website with a floating glass header, animated teal ribbon hero, keyboard-accessible product preview tabs, illustrated feature sections, a connected workflow, client billing overview, solo/team sections, client portal feature card with an illustrative mobile preview, and FAQs. Product illustrations use fictional data. There are no accounts, application workspace, client portal, uploads, payment processing, or stored customer records in this version.
 
-The background is rendered with CSS gradients and transforms, with a small procedural grain texture. Animation can be paused in the header and respects the system's reduced-motion preference. Scroll reveals use IntersectionObserver, with content visible when JavaScript or motion is unavailable. No animation dependencies or external fonts are required.
+The background is rendered with CSS gradients and transforms, with a small procedural grain texture. Background ribbons drift automatically and respect the system's reduced-motion preference. Scroll reveals use IntersectionObserver, with content visible when JavaScript or motion is unavailable. No animation dependencies or external fonts are required.
 
 Client billing is confirmed as essential to the product MVP. It covers the firm's professional fees and collections, separate from SaaS subscriptions. Detailed invoice and payment rules remain future implementation work.
 

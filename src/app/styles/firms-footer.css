@@ -168,46 +168,6 @@
     color: #bdafc8;
     margin-left: 12px;
   }
-  .portal-strip {
-    background: #fff;
-    border-block: 1px solid #e4eade;
-    padding-block: 35px;
-  }
-  .portal-strip .wrap {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-  }
-  .portal-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 59px;
-    height: 66px;
-    border: 1px solid #e1e9da;
-    background: #f6f9f3;
-    border-radius: 15px;
-    color: #8ca37a;
-    flex-shrink: 0;
-  }
-  .portal-strip h3 {
-    font-size: 1.125rem;
-    letter-spacing: -0.025em;
-    color: #54694a;
-  }
-  .portal-strip p {
-    font-size: 1rem;
-    max-width: 650px;
-    color: #6c7a62;
-    margin-top: 8px;
-  }
-  .portal-tag {
-    margin-left: auto;
-    font-size: 0.625rem;
-    letter-spacing: 0.07em;
-    color: #6b7c5e;
-    white-space: nowrap;
-  }
 
   .faq-section {
     background: white;
@@ -297,9 +257,6 @@
     font-size: 0.625rem;
     color: #69856c;
   }
-  .closing-section .eyebrow::before {
-    display: none;
-  }
   .closing-section h2 {
     margin-top: 23px;
     font-weight: 500;
@@ -313,6 +270,41 @@
   }
   .closing-section .button {
     margin-top: 29px;
+  }
+  .closing-contact {
+    width: fit-content;
+    max-width: 100%;
+    margin: 35px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid #78966c33;
+  }
+  .closing-contact p {
+    margin-top: 0;
+    font-size: 0.875rem;
+  }
+  .closing-contact > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-height: 44px;
+    margin-top: 5px;
+    color: #355c45;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #78966c80;
+    text-underline-offset: 4px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .closing-contact > a:hover {
+    color: #1c4936;
+    text-decoration-color: currentColor;
+  }
+  .closing-contact-email {
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
   .footer {
     background: #fff;

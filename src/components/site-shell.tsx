@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X, Pause, Play } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Brand } from "./brand";
 
 const navigation = [
@@ -13,21 +13,12 @@ const navigation = [
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [systemReduced, setSystemReduced] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setPaused(media.matches);
-      setSystemReduced(media.matches);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    if (media.matches || !("IntersectionObserver" in window))
-      return () => media.removeEventListener("change", sync);
+    if (media.matches || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -43,10 +34,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         el.classList.add("reveal-ready");
       observer.observe(el);
     });
-    return () => {
-      observer.disconnect();
-      media.removeEventListener("change", sync);
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -62,7 +50,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }, [menuOpen]);
 
   return (
-    <div ref={root} className={`site-shell${paused ? " motion-paused" : ""}`}>
+    <div ref={root} className="site-shell">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -76,32 +64,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="header-actions">
-          <button
-            type="button"
-            className="motion-toggle"
-            disabled={systemReduced}
-            onClick={() => setPaused(!paused)}
-            aria-label={
-              systemReduced
-                ? "Animation disabled by your system motion preference"
-                : paused
-                  ? "Play background animation"
-                  : "Pause background animation"
-            }
-            title={
-              systemReduced
-                ? "Reduced motion is enabled in your system settings"
-                : paused
-                  ? "Play animation"
-                  : "Pause animation"
-            }
-          >
-            {paused && !systemReduced ? (
-              <Play size={17} />
-            ) : (
-              <Pause size={17} />
-            )}
-          </button>
           <a className="button button-dark header-cta" href="#product">
             Explore Qudio
           </a>

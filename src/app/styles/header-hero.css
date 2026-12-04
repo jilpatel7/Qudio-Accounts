@@ -25,7 +25,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-    width: min(1456px, calc(100% - 72px));
+    width: min(1180px, calc(100% - 96px));
     height: 84px;
     padding: 16px 28px 16px 30px;
     background: #ffffff9c;
@@ -67,7 +67,6 @@
     align-items: center;
     gap: 16px;
   }
-  .motion-toggle,
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -78,16 +77,11 @@
     border-radius: 10px;
     color: #5c6962;
   }
-  .motion-toggle:hover,
   .menu-toggle:hover {
     background: #19392c0b;
   }
   .menu-toggle {
     display: none;
-  }
-  .motion-toggle:disabled {
-    opacity: 0.45;
-    cursor: default;
   }
   .mobile-nav:not([hidden]) {
     display: none;
@@ -246,7 +240,7 @@
     );
     transform-origin: center;
     box-shadow: 30px 0 45px #0c474a0a;
-    animation: ribbon-drift 17s ease-in-out infinite alternate;
+    animation: ribbon-drift 12s ease-in-out infinite alternate;
     will-change: transform;
   }
   .ribbon-one {
@@ -441,5 +435,14 @@
     height: 20px;
     stroke-width: 1.5;
     color: #73927c;
+    transform: perspective(100px) rotateY(0deg);
+    transform-origin: center;
+    transition:
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+      color 0.25s;
+  }
+  .module-rail .wrap > span:not(.rail-intro):hover svg {
+    transform: perspective(100px) rotateY(360deg);
+    color: #3f7860;
   }
 }

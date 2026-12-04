@@ -1,13 +1,156 @@
 @layer motion {
-  @keyframes ribbon-drift {
-    0% {
-      transform: translate3d(-18px, -110px, 0) scaleX(0.9);
+  @keyframes invoice-aura {
+    from { transform: translate(-3%, 2%) scale(0.94); opacity: 0.7; }
+    to { transform: translate(3%, -2%) scale(1.06); opacity: 1; }
+  }
+  @keyframes invoice-orbit-turn {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes workflow-signal {
+    0%, 5% { transform: translateX(-110%); opacity: 0; }
+    8%, 22% { opacity: 1; }
+    25%, 100% { transform: translateX(260%); opacity: 0; }
+  }
+  @keyframes workflow-signal-vertical {
+    0%, 5% { transform: translateY(-110%); opacity: 0; }
+    8%, 22% { opacity: 1; }
+    25%, 100% { transform: translateY(260%); opacity: 0; }
+  }
+  @keyframes workflow-stage {
+    0%, 24%, 100% {
+      color: #bccfac;
+      border-color: #5a725742;
+      box-shadow: inset 0 1px 0 #b8d39b1a;
     }
-    50% {
-      transform: translate3d(12px, 25px, 0) scaleX(1.07);
+    5%, 15% {
+      color: #eef5db;
+      border-color: #b4d19c99;
+      box-shadow: inset 0 1px 0 #e7f4d94d, 0 0 28px #c1dc9d1f;
+    }
+  }
+  @keyframes workflow-halo {
+    0%, 24%, 100% { opacity: 0; }
+    5%, 15% { opacity: 0.24; }
+  }
+  @keyframes client-power-flow {
+    0% {
+      stroke-dashoffset: 0.14;
+      opacity: 0;
+    }
+    12%, 48% {
+      opacity: 1;
+    }
+    62%, 100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes client-source-glow {
+    0%, 65%, 100% {
+      box-shadow: 0 8px 20px #3e55200a;
+    }
+    18%, 40% {
+      box-shadow: 0 0 0 3px #83bc961c, 0 0 22px #75bd8f38;
+    }
+  }
+  @keyframes client-node-glow {
+    0%, 38%, 85%, 100% {
+      border-color: #e3e9de;
+      box-shadow: 0 4px 10px #2f452807;
+    }
+    55%, 65% {
+      border-color: #86bd95;
+      box-shadow: 0 0 14px #75bd8f30;
+    }
+  }
+  @keyframes document-request-swap {
+    0%, 15%, 100% {
+      transform: translateY(0) scale(1);
+      z-index: 2;
+    }
+    35%, 65% {
+      transform: translateY(44px) scale(0.94);
+      z-index: 1;
+    }
+    78% {
+      transform: translateY(68px) scale(0.94);
+      z-index: 1;
+    }
+    79% {
+      transform: translateY(68px) scale(0.94);
+      z-index: 2;
+    }
+  }
+  @keyframes document-file-swap {
+    0%, 15%, 100% {
+      transform: translateY(44px) scale(0.94);
+      z-index: 1;
+    }
+    25% {
+      transform: translateY(68px) scale(0.94);
+      z-index: 1;
+    }
+    26% {
+      transform: translateY(68px) scale(0.94);
+      z-index: 2;
+    }
+    40%, 65% {
+      transform: translateY(0) scale(1);
+      z-index: 2;
+    }
+  }
+  @keyframes team-handoff-flow {
+    0%, 10% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    18%, 60% {
+      opacity: 1;
+    }
+    35%, 43% {
+      transform: translateX(36px);
+    }
+    68%, 100% {
+      transform: translateX(72px);
+      opacity: 0;
+    }
+  }
+  @keyframes team-owner-highlight {
+    0%, 25% {
+      box-shadow: 0 0 0 3px #b79ac647, 0 0 12px #b79ac626;
+    }
+    33%, 90% {
+      box-shadow: 0 0 0 0 #b79ac600;
     }
     100% {
-      transform: translate3d(-9px, 120px, 0) scaleX(0.94);
+      box-shadow: 0 0 0 3px #b79ac647, 0 0 12px #b79ac626;
+    }
+  }
+  @keyframes handoff-confirm {
+    0%, 60%, 100% {
+      color: #85738f;
+      transform: scale(1);
+    }
+    75%, 85% {
+      color: #5f9a76;
+      transform: scale(1.15);
+    }
+  }
+  @keyframes preview-border-orbit {
+    to {
+      --preview-border-angle: 360deg;
+    }
+  }
+  @keyframes ribbon-drift {
+    0% {
+      transform: translate3d(-80px, -60px, 0) rotate(-2deg) scaleX(0.9);
+    }
+    50% {
+      transform: translate3d(10px, 15px, 0) rotate(0deg) scaleX(1.07);
+    }
+    100% {
+      transform: translate3d(85px, 70px, 0) rotate(2deg) scaleX(0.94);
     }
   }
   @keyframes hero-enter {
@@ -67,11 +210,6 @@
     opacity: 0;
     transform: translateY(27px);
   }
-  .motion-paused .ribbon,
-  .motion-paused .payment-toast,
-  .motion-paused .scroll-cue span {
-    animation-play-state: paused;
-  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -88,6 +226,18 @@
     }
     .ribbon {
       will-change: auto;
+    }
+    .module-rail svg,
+    .module-rail .wrap > span:not(.rail-intro):hover svg {
+      transform: none;
+    }
+    .deadline-visual,
+    .feature-card:hover .deadline-visual {
+      transform: none;
+    }
+    .network-pulse,
+    .team-people::after {
+      opacity: 0;
     }
   }
 }

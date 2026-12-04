@@ -257,7 +257,7 @@ export function ProductShowcase() {
                 Workspace <span className="breadcrumb-separator">/</span>{" "}
                 <strong>{view.label}</strong>
               </span>
-              <span className="sample-label">Product concept</span>
+              <span className="sample-label">Sample workspace</span>
             </div>
             <div className="app-content" key={view.id}>
               <div className="app-welcome">
@@ -362,8 +362,7 @@ export function ProductShowcase() {
         </div>
       </div>
       <p className="concept-note">
-        Illustrative product previews with fictional sample data. Live
-        application features are being built separately.
+        Illustrative product previews with fictional sample data.
       </p>
     </>
   );

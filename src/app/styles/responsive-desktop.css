@@ -13,7 +13,7 @@
   }
   @media (max-width: 1200px) {
     .header {
-      width: calc(100% - 48px);
+      width: calc(100% - 64px);
       gap: 20px;
       padding-inline: 22px;
     }
@@ -144,9 +144,6 @@
     .header {
       padding-inline: 20px;
       height: 76px;
-    }
-    .motion-toggle {
-      width: 36px;
     }
     .section {
       padding-block: 85px;
@@ -328,7 +325,7 @@
       padding-inline: 15px;
     }
     .workflow-track {
-      gap: 20px;
+      --workflow-gap: 20px;
     }
     .workflow-track h3 {
       font-size: 1rem;
@@ -386,12 +383,6 @@
       font-size: 1.6rem;
     }
     .firm-cards p {
-      font-size: 1rem;
-    }
-    .portal-tag {
-      display: none;
-    }
-    .portal-strip p {
       font-size: 1rem;
     }
     .faq-grid {

@@ -138,12 +138,6 @@
     line-height: 1.5;
     color: #5c7a6b;
   }
-  .eyebrow::before {
-    content: "";
-    width: 17px;
-    height: 2px;
-    background: #719a82;
-  }
   .skip-link {
     position: fixed;
     left: 24px;

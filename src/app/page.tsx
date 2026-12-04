@@ -19,6 +19,7 @@ import {
 import { SiteShell } from "@/components/site-shell";
 import { Brand, QudioMark } from "@/components/brand";
 import { ProductShowcase } from "@/components/product-showcase";
+import { ClientPortalPreview } from "@/components/client-portal-preview";
 
 const workflow = [
   {
@@ -50,7 +51,7 @@ const questions = [
   ],
   [
     "What will clients be able to do?",
-    "The planned client portal lets authorized contacts respond to document requests, upload files, view shared progress and deliverables, and access relevant billing information from a mobile browser.",
+    "The client portal lets authorized contacts respond to document requests, upload files, view shared progress and deliverables, and access relevant billing information from a mobile browser.",
   ],
   [
     "Does client billing mean bookkeeping?",
@@ -171,8 +172,7 @@ export default function Home() {
               <p>
                 One connected place for the details that keep your practice
                 moving.
-                <br className="desktop-break" /> Explore the experience we’re
-                building.
+                <br className="desktop-break" /> Explore your connected workspace.
               </p>
             </div>
             <div data-reveal>
@@ -218,9 +218,17 @@ export default function Home() {
                   role="img"
                   aria-label="Illustration of one client connected to contacts, services, and work"
                 >
-                  <div className="network-line line-a" />
-                  <div className="network-line line-b" />
-                  <div className="network-line line-c" />
+                  <svg
+                    className="network-lines"
+                    viewBox="0 0 400 205"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M200 115 L60 45 M200 115 L340 42 M200 115 L340 163" />
+                    <path className="network-pulse" pathLength="1" d="M200 115 L60 45" />
+                    <path className="network-pulse" pathLength="1" d="M200 115 L340 42" />
+                    <path className="network-pulse" pathLength="1" d="M200 115 L340 163" />
+                  </svg>
                   <div className="network-center">
                     <Building2 size={26} />
                     <strong>Aster Trading</strong>
@@ -301,20 +309,22 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="document-visual">
-                  <div className="document-request">
-                    <span className="doc-symbol">
-                      <FileText size={22} />
-                    </span>
-                    <div>
-                      <strong>Bank statements</strong>
-                      <small>Aster Trading · Document request</small>
+                  <div className="document-stack">
+                    <div className="document-request">
+                      <span className="doc-symbol">
+                        <FileText size={22} />
+                      </span>
+                      <div>
+                        <strong>Bank statements</strong>
+                        <small>Aster Trading · Document request</small>
+                      </div>
+                      <span className="status status-green">Received</span>
                     </div>
-                    <span className="status status-green">Received</span>
-                  </div>
-                  <div className="document-file">
-                    <Paperclip size={17} />
-                    <span>bank-statement.pdf</span>
-                    <CircleCheck size={17} />
+                    <div className="document-file">
+                      <Paperclip size={17} />
+                      <span>bank-statement.pdf</span>
+                      <CircleCheck size={17} />
+                    </div>
                   </div>
                   <div className="document-message">
                     <span className="avatar tone-0">AP</span>
@@ -355,6 +365,23 @@ export default function Home() {
                   </div>
                 </div>
               </article>
+              <article className="feature-card feature-portal" data-reveal>
+                <Ribbons />
+                <div className="feature-copy">
+                  <span className="icon-box"><Smartphone size={21} /></span>
+                  <h3>A simpler experience.<br />On your client’s side, too.</h3>
+                  <p>
+                    Give clients their own space to respond to requests, upload
+                    documents, and follow shared work. All from a mobile browser.
+                  </p>
+                  <div className="portal-feature-points">
+                    <span><CheckCircle2 size={17} /> Clear requests, easy uploads</span>
+                    <span><CheckCircle2 size={17} /> Shared progress, in one place</span>
+                    <span><CheckCircle2 size={17} /> No app installation needed</span>
+                  </div>
+                </div>
+                <ClientPortalPreview />
+              </article>
             </div>
             <p className="concept-note">
               Product illustrations show fictional records and sample workflows.
@@ -367,9 +394,9 @@ export default function Home() {
             <div className="section-heading centered" data-reveal>
               <span className="eyebrow">ONE CONNECTED JOURNEY</span>
               <h2>
-                From “let’s get started”
+                From let’s get started
                 <br />
-                <span>to “all taken care of.”</span>
+                <span>to all taken care of.</span>
               </h2>
               <p>
                 Every stage connected to the same client.
@@ -378,8 +405,11 @@ export default function Home() {
               </p>
             </div>
             <div className="workflow-track" data-reveal>
-              {workflow.map(({ icon: Icon, title, text }) => (
+              {workflow.map(({ icon: Icon, title, text }, index) => (
                 <article key={title}>
+                  {index < workflow.length - 1 && (
+                    <span className="workflow-connector" aria-hidden="true" />
+                  )}
                   <div className="workflow-icon">
                     <Icon size={24} />
                   </div>
@@ -568,22 +598,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="portal-strip">
-          <div className="wrap" data-reveal>
-            <span className="portal-icon">
-              <Smartphone size={28} />
-            </span>
-            <div>
-              <h3>A simpler experience on the client’s side, too.</h3>
-              <p>
-                Respond to requests, upload documents, and view shared work from
-                a mobile browser. No app installation needed.
-              </p>
-            </div>
-            <span className="portal-tag">THE PLANNED CLIENT PORTAL</span>
-          </div>
-        </section>
-
         <section id="faq" className="section faq-section">
           <div className="wrap faq-grid">
             <div className="section-heading" data-reveal>
@@ -595,7 +609,7 @@ export default function Home() {
               </h2>
               <p>
                 Get to know what Qudio Accounts
-                <br className="desktop-break" /> is being built to do.
+                <br className="desktop-break" /> can do for your practice.
               </p>
             </div>
             <div className="faq-list" data-reveal>
@@ -626,6 +640,13 @@ export default function Home() {
             <a href="#product" className="button button-dark">
               Take a closer look at Qudio
             </a>
+            <div className="closing-contact" id="contact">
+              <p>Have a question? Let’s talk about your practice.</p>
+              <a href="mailto:dev.qudio@gmail.com">
+                <span>Contact us</span>
+                <span className="closing-contact-email">dev.qudio@gmail.com</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>
