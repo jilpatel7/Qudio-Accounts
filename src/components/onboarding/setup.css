@@ -1,0 +1,254 @@
+@layer components {
+  .setup-screen {
+    min-height: 100svh;
+    background: #f3f5ef;
+    color: #263d30;
+  }
+  .setup-header {
+    min-height: 88px;
+    padding: 20px clamp(24px, 5vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #fff;
+    border-bottom: 1px solid #dfe6d9;
+  }
+  .setup-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .setup-brand svg {
+    width: 27px;
+    height: 27px;
+  }
+  .setup-account {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+  }
+  .setup-account > span {
+    display: grid;
+    gap: 3px;
+    font-size: 0.6875rem;
+    color: #73816b;
+  }
+  .setup-account strong {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #41563b;
+    overflow-wrap: anywhere;
+  }
+  .setup-signout {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .setup-signout .auth-submit {
+    width: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 14px;
+    background: #fff;
+    color: #405637;
+    border: 1px solid #d9e1d3;
+    box-shadow: none;
+    font-size: 0.8125rem;
+  }
+  .setup-signout .auth-error {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 200px;
+    z-index: 2;
+  }
+  .setup-main {
+    width: min(1150px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 68px 0 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+  .setup-guide {
+    padding-top: 38px;
+  }
+  .setup-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #698359;
+  }
+  .setup-guide h1 {
+    margin: 20px 0;
+    max-width: 380px;
+    font-size: clamp(2.3rem, 3.6vw, 3.3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .setup-guide > p {
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: #6a7c60;
+    max-width: 340px;
+  }
+  .setup-help {
+    display: flex;
+    gap: 12px;
+    max-width: 320px;
+    padding-top: 24px;
+    border-top: 1px solid #dce4d5;
+    color: #6d865c;
+    margin-top: 36px;
+  }
+  .setup-help svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .setup-help p {
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .setup-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    margin-top: 28px;
+    color: #6a7c61;
+  }
+  .setup-content {
+    min-width: 0;
+  }
+  .setup-confirmation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 0.75rem;
+    color: #587c49;
+  }
+  .setup-confirmation svg {
+    background: #e1edd9;
+    border-radius: 50%;
+    padding: 3px;
+    box-sizing: content-box;
+  }
+  .setup-card {
+    padding: clamp(26px, 3.5vw, 48px);
+    background: #fff;
+    border: 1px solid #dde5d6;
+    border-radius: 18px;
+    box-shadow: 0 16px 45px -26px #30452635;
+  }
+  .setup-card-label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: #799168;
+  }
+  .setup-card h2 {
+    margin-top: 14px;
+    color: #2e4632;
+    font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .setup-description {
+    color: #718167;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    margin: 16px 0 28px;
+  }
+  .setup-footnote {
+    text-align: center;
+    font-size: 0.6875rem;
+    color: #8a9881;
+    margin-top: 20px;
+  }
+  .setup-card .auth-notice {
+    margin-bottom: 24px;
+  }
+  .setup-card .authenticator-card h2,
+  .setup-card .recovery-card h2 {
+    font-size: 1.05rem;
+  }
+  .setup-card .auth-submit {
+    margin-top: 4px;
+  }
+  .setup-card .auth-fine-print {
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: #718167;
+    margin: 15px 0 24px;
+  }
+  .setup-card .auth-fine-print a {
+    text-decoration: underline;
+  }
+  .setup-card .workspace-choices {
+    margin-bottom: 0;
+  }
+  @media (max-width: 850px) {
+    .setup-main {
+      width: min(600px, calc(100% - 40px));
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 30px 0 48px;
+    }
+    .setup-guide {
+      padding: 0;
+    }
+    .setup-guide h1 {
+      max-width: none;
+      font-size: 2.2rem;
+      margin: 14px 0;
+    }
+    .setup-guide > p {
+      max-width: none;
+      font-size: 0.875rem;
+    }
+    .setup-help,
+    .setup-website {
+      display: none;
+    }
+    .setup-confirmation {
+      justify-content: flex-start;
+      margin-bottom: 14px;
+    }
+  }
+  @media (max-width: 540px) {
+    .setup-header {
+      padding: 18px 20px;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+    .setup-account {
+      width: 100%;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .setup-account > span {
+      min-width: 0;
+    }
+    .setup-main {
+      width: calc(100% - 32px);
+    }
+    .setup-card {
+      padding: 26px 22px;
+      border-radius: 14px;
+    }
+    .setup-guide h1 {
+      font-size: 2rem;
+    }
+  }
+}

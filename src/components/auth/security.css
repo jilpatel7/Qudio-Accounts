@@ -1,0 +1,213 @@
+@layer components {
+  .security-screen {
+    min-height: 100svh;
+    background:
+      radial-gradient(ellipse at 50% 10%, #eaf2e7 0%, transparent 55%), #f6f8f4;
+    color: #294331;
+  }
+  .security-header {
+    min-height: 84px;
+    padding: 20px clamp(20px, 5vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    border-bottom: 1px solid #dfe7da;
+    background: #ffffffd9;
+  }
+  .security-brand {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .security-brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  .security-account {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+  }
+  .security-account > span {
+    font-size: 0.8125rem;
+    color: #6e8064;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .security-account .auth-submit {
+    flex-shrink: 0;
+    width: auto;
+    padding: 9px 16px;
+    min-height: 40px;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #d8e2d1;
+    box-shadow: none;
+    color: #48643c;
+    font-size: 0.8125rem;
+  }
+  .security-back {
+    font-size: 0.8125rem;
+    color: #657c58;
+  }
+  .security-main {
+    width: min(520px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 50px;
+    text-align: center;
+  }
+  .security-symbol {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 22px;
+    border: 1px solid #d4e2cc;
+    border-radius: 18px;
+    background: #eaf2e5;
+    color: #527846;
+    box-shadow: 0 5px 16px #3e61210a;
+  }
+  .security-eyebrow {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.17em;
+    font-weight: 600;
+    color: #79916c;
+  }
+  .security-main > h1 {
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    margin: 13px 0 16px;
+    text-wrap: balance;
+  }
+  .security-description {
+    max-width: 430px;
+    margin: 0 auto 28px;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: #74856b;
+  }
+  .security-card {
+    text-align: left;
+    background: #fff;
+    border: 1px solid #dce6d5;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 18px 45px -30px #253c2945;
+  }
+  .security-card .authenticator-card h2,
+  .security-card .recovery-card h2,
+  .security-stage-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #34542e;
+    margin-bottom: 12px;
+  }
+  .security-card .authenticator-card > p,
+  .security-stage-description {
+    font-size: 0.8125rem;
+    color: #718168;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+  .security-card .auth-notice {
+    margin-bottom: 22px;
+  }
+  .security-card .auth-fine-print {
+    font-size: 0.75rem;
+    color: #718168;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .security-card .auth-fine-print a {
+    text-decoration: underline;
+  }
+  .security-card .setup-key {
+    margin-bottom: 24px;
+  }
+  .security-card .auth-text-button {
+    margin-top: 18px;
+  }
+  .security-card .saved-codes {
+    font-size: 0.8125rem;
+  }
+  .security-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #8b9983;
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    margin-top: 22px;
+  }
+  .security-footer svg {
+    flex-shrink: 0;
+  }
+  .security-loading {
+    min-height: 140px;
+    display: grid;
+    place-items: center;
+    font-size: 0.875rem;
+    color: #6e8262;
+  }
+  .security-scan .auth-submit {
+    margin-top: 0;
+  }
+  .security-code-input {
+    text-align: center;
+    font-size: 1.4rem !important;
+    letter-spacing: 0.35em;
+    font-variant-numeric: tabular-nums;
+  }
+  .security-step-caption {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: #829974;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  @media (max-width: 560px) {
+    .security-header {
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      gap: 16px;
+    }
+    .security-account {
+      width: 100%;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .security-main {
+      padding-top: 32px;
+      width: calc(100% - 32px);
+    }
+    .security-card {
+      padding: 25px 22px;
+    }
+    .security-symbol {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      margin-bottom: 19px;
+    }
+    .security-footer {
+      align-items: flex-start;
+      font-size: 0.625rem;
+    }
+    .security-footer svg {
+      margin-top: 2px;
+    }
+  }
+}

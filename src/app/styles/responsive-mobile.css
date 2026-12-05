@@ -1,5 +1,8 @@
 @layer responsive {
   @media (max-width: 760px) {
+    .header-sign-in {
+      display: none;
+    }
     .mobile-nav:not([hidden]) {
       display: block;
     }

@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Building2, Check, LockKeyhole, ShieldCheck } from "lucide-react";
+import { firmPageContext } from "@/server/page-access";
+import { FirmSettingsForm } from "@/components/workspace/firm-settings-form";
+import { displayRole, initials } from "@/components/workspace/modules";
+export const metadata: Metadata = { title: "Firm settings | Qudio Accounts" };
+export default async function SettingsPage({
+  params,
+}: {
+  params: Promise<{ firmId: string }>;
+}) {
+  const { firmId } = await params;
+  const { workspace } = await firmPageContext(firmId);
+  const canManage = ["owner", "admin"].includes(workspace.role);
+  return (
+    <>
+      <div className="ws-page-heading">
+        <div>
+          <span className="ws-eyebrow">MAKE IT YOURS</span>
+          <h1>Firm settings</h1>
+          <p>A few details that make this workspace your own.</p>
+        </div>
+        <span className="ws-badge ws-badge-green">
+          <Check size={14} />
+          {displayRole(workspace.role)} access
+        </span>
+      </div>
+      <div className="ws-settings-grid">
+        <section className="ws-panel">
+          <div className="ws-panel-heading">
+            <div>
+              <h2>Practice details</h2>
+              <p>How your firm appears across Qudio.</p>
+            </div>
+            <Building2 size={21} />
+          </div>
+          <div className="ws-settings-identity">
+            <span className="ws-firm-avatar">{initials(workspace.name)}</span>
+            <div>
+              <strong>{workspace.name}</strong>
+              <small>Firm workspace</small>
+            </div>
+          </div>
+          {canManage ? (
+            <FirmSettingsForm
+              firmId={firmId}
+              name={workspace.name}
+              practiceType={workspace.practiceType}
+            />
+          ) : (
+            <div className="ws-readonly-details">
+              <dl>
+                <div>
+                  <dt>Firm name</dt>
+                  <dd>{workspace.name}</dd>
+                </div>
+                <div>
+                  <dt>Practice type</dt>
+                  <dd>
+                    {workspace.practiceType === "solo"
+                      ? "Solo practice"
+                      : "Team practice"}
+                  </dd>
+                </div>
+              </dl>
+              <p>Only an owner or admin can change firm details.</p>
+            </div>
+          )}
+        </section>
+        <aside className="ws-settings-aside">
+          <section className="ws-panel ws-settings-security">
+            <span className="ws-toolkit-icon ws-tone-green">
+              <ShieldCheck size={24} />
+            </span>
+            <h2>Your account, protected.</h2>
+            <p>
+              Manage your authenticator and recovery codes separately from firm
+              settings.
+            </p>
+            <Link
+              className="ws-button ws-button-white"
+              href="/onboarding/security"
+            >
+              <LockKeyhole size={15} />
+              Account security
+            </Link>
+          </section>
+          <section className="ws-panel ws-regional-card">
+            <h2>Regional preferences</h2>
+            <dl>
+              <div>
+                <dt>Time zone</dt>
+                <dd>{workspace.timeZone}</dd>
+              </div>
+              <div>
+                <dt>Currency</dt>
+                <dd>Indian Rupee (INR)</dd>
+              </div>
+            </dl>
+            <p>
+              Dates use your firm's time zone. Currency is the default for the
+              planned billing module.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </>
+  );
+}

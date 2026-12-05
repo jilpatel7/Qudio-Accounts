@@ -64,8 +64,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="button button-dark header-cta" href="#product">
-            Explore Qudio
+          <a className="header-sign-in" href="/login">
+            Sign in
+          </a>
+          <a className="button button-dark header-cta" href="/register">
+            Get started
           </a>
           <button
             ref={menuButton}
@@ -90,6 +93,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {name}
             </a>
           ))}
+          <a href="/login" onClick={() => setMenuOpen(false)}>
+            Sign in
+          </a>
+          <a href="/register" onClick={() => setMenuOpen(false)}>
+            Create account
+          </a>
         </nav>
       </header>
       {children}

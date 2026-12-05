@@ -5,21 +5,52 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "dev:setup": "node scripts/local-dev.mjs setup",
+    "dev:services": "node scripts/local-dev.mjs up",
+    "dev:services:stop": "node scripts/local-dev.mjs down",
+    "dev:services:status": "node scripts/local-dev.mjs status",
+    "dev:services:check": "node scripts/local-dev.mjs check",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test:auth": "node scripts/test-auth.mjs",
+    "test:firm-security": "node scripts/test-firm-security.mjs",
+    "test:clients": "node scripts/test-clients.mjs"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.29",
+    "@radix-ui/react-select": "2.2.5",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.25.0.tgz",
     "next": "https://registry.npmjs.org/next/-/next-16.4.0.tgz",
+    "nodemailer": "10.6.3",
+    "pg": "8.23.1",
+    "qrcode": "https://registry.npmjs.org/qrcode/-/qrcode-1.5.4.tgz",
     "react": "https://registry.npmjs.org/react/-/react-19.2.7.tgz",
-    "react-dom": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz",
-    "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.25.0.tgz"
+    "react-dom": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz"
   },
   "devDependencies": {
-    "typescript": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
     "@types/node": "https://registry.npmjs.org/@types/node/-/node-24.13.3.tgz",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
     "@types/react": "https://registry.npmjs.org/@types/react/-/react-19.2.18.tgz",
-    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz"
+    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+    "drizzle-kit": "0.31.11",
+    "typescript": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
   },
   "overrides": {
+    "qrcode": {
+      "decamelize": "https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz",
+      "dijkstrajs": "https://registry.npmjs.org/dijkstrajs/-/dijkstrajs-1.0.3.tgz",
+      "pngjs": "https://registry.npmjs.org/pngjs/-/pngjs-5.0.0.tgz",
+      "require-main-filename": "https://registry.npmjs.org/require-main-filename/-/require-main-filename-2.0.0.tgz",
+      "set-blocking": "https://registry.npmjs.org/set-blocking/-/set-blocking-2.0.0.tgz",
+      "which-module": "https://registry.npmjs.org/which-module/-/which-module-2.0.1.tgz",
+      "p-try": "https://registry.npmjs.org/p-try/-/p-try-2.2.0.tgz"
+    },
     "scheduler": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
     "@next/env": "https://registry.npmjs.org/@next/env/-/env-16.4.0.tgz",
     "@next/swc-win32-x64-msvc": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.0.tgz"

@@ -1,0 +1,111 @@
+@layer components {
+  .ui-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 145px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dce6d2;
+    border-radius: 7px;
+    background: #fff;
+    color: #496238;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .ui-select-trigger > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ui-select-trigger > svg {
+    flex-shrink: 0;
+    color: #6b805e;
+  }
+  .ui-select-trigger:hover {
+    border-color: #bbcdb0;
+  }
+  .ui-select-trigger:focus-visible {
+    outline: 2px solid #789869;
+    outline-offset: 3px;
+  }
+  .ui-select-trigger[data-state="open"] {
+    border-color: #93ad80;
+  }
+  .ui-select-trigger[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ui-select-content {
+    z-index: 100;
+    min-width: var(--radix-select-trigger-width);
+    max-width: calc(100vw - 24px);
+    max-height: var(--radix-select-content-available-height);
+    overflow: hidden;
+    border: 1px solid #dce6d2;
+    border-radius: 8px;
+    background: #fff;
+    color: #3f5c31;
+    font-family: var(--font-sans, "Segoe UI", sans-serif);
+    box-shadow:
+      0 8px 28px #263d2921,
+      0 2px 6px #263d2908;
+    transform-origin: var(--radix-select-content-transform-origin);
+  }
+  .ui-select-viewport {
+    padding: 5px;
+  }
+  .ui-select-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 32px 8px 10px;
+    border-radius: 5px;
+    outline: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    cursor: default;
+    user-select: none;
+  }
+  .ui-select-item[data-highlighted] {
+    background: #edf4e5;
+    color: #36512b;
+  }
+  .ui-select-item[data-disabled] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .ui-select-indicator {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: #5b7e45;
+  }
+  .ui-select-label {
+    padding: 8px 10px 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #647a57;
+  }
+  .ui-select-separator {
+    height: 1px;
+    margin: 5px -5px;
+    background: #e5ecdd;
+  }
+  .ui-select-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    background: #fff;
+    color: #607c4e;
+  }
+}

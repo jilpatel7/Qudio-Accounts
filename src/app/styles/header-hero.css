@@ -67,6 +67,11 @@
     align-items: center;
     gap: 16px;
   }
+  .header-sign-in {
+    font-size: 0.875rem;
+    white-space: nowrap;
+    color: #3f5743;
+  }
   .menu-toggle {
     display: inline-flex;
     align-items: center;

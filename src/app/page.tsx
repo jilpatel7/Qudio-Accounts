@@ -63,7 +63,7 @@ const questions = [
   ],
   [
     "Can I create an account yet?",
-    "This is the public product website. Account registration and live firm and client workflows will be introduced in a later stage. The previews here use fictional sample data.",
+    "Yes. You can create an account, verify your email, and sign in. Firm setup and live client workflows are coming in the next stages. The product previews here use fictional sample data.",
   ],
 ];
 
@@ -172,7 +172,8 @@ export default function Home() {
               <p>
                 One connected place for the details that keep your practice
                 moving.
-                <br className="desktop-break" /> Explore your connected workspace.
+                <br className="desktop-break" /> Explore your connected
+                workspace.
               </p>
             </div>
             <div data-reveal>
@@ -225,9 +226,21 @@ export default function Home() {
                     aria-hidden="true"
                   >
                     <path d="M200 115 L60 45 M200 115 L340 42 M200 115 L340 163" />
-                    <path className="network-pulse" pathLength="1" d="M200 115 L60 45" />
-                    <path className="network-pulse" pathLength="1" d="M200 115 L340 42" />
-                    <path className="network-pulse" pathLength="1" d="M200 115 L340 163" />
+                    <path
+                      className="network-pulse"
+                      pathLength="1"
+                      d="M200 115 L60 45"
+                    />
+                    <path
+                      className="network-pulse"
+                      pathLength="1"
+                      d="M200 115 L340 42"
+                    />
+                    <path
+                      className="network-pulse"
+                      pathLength="1"
+                      d="M200 115 L340 163"
+                    />
                   </svg>
                   <div className="network-center">
                     <Building2 size={26} />
@@ -368,16 +381,29 @@ export default function Home() {
               <article className="feature-card feature-portal" data-reveal>
                 <Ribbons />
                 <div className="feature-copy">
-                  <span className="icon-box"><Smartphone size={21} /></span>
-                  <h3>A simpler experience.<br />On your client’s side, too.</h3>
+                  <span className="icon-box">
+                    <Smartphone size={21} />
+                  </span>
+                  <h3>
+                    A simpler experience.
+                    <br />
+                    On your client’s side, too.
+                  </h3>
                   <p>
                     Give clients their own space to respond to requests, upload
-                    documents, and follow shared work. All from a mobile browser.
+                    documents, and follow shared work. All from a mobile
+                    browser.
                   </p>
                   <div className="portal-feature-points">
-                    <span><CheckCircle2 size={17} /> Clear requests, easy uploads</span>
-                    <span><CheckCircle2 size={17} /> Shared progress, in one place</span>
-                    <span><CheckCircle2 size={17} /> No app installation needed</span>
+                    <span>
+                      <CheckCircle2 size={17} /> Clear requests, easy uploads
+                    </span>
+                    <span>
+                      <CheckCircle2 size={17} /> Shared progress, in one place
+                    </span>
+                    <span>
+                      <CheckCircle2 size={17} /> No app installation needed
+                    </span>
                   </div>
                 </div>
                 <ClientPortalPreview />
@@ -644,7 +670,9 @@ export default function Home() {
               <p>Have a question? Let’s talk about your practice.</p>
               <a href="mailto:dev.qudio@gmail.com">
                 <span>Contact us</span>
-                <span className="closing-contact-email">dev.qudio@gmail.com</span>
+                <span className="closing-contact-email">
+                  dev.qudio@gmail.com
+                </span>
               </a>
             </div>
           </div>
