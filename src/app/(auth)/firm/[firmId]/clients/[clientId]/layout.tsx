@@ -74,7 +74,7 @@ export default async function ClientLayout({
           it before making changes.
         </p>
       )}
-      <ClientTabs base={base} />
+      <ClientTabs base={base} canManage={data.canManage} />
       <div className="cl-client-content">{children}</div>
     </>
   );

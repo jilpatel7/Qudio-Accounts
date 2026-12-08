@@ -4,16 +4,8 @@ import { getAuth } from "./auth";
 import { getDatabase } from "./db";
 import { session as sessionTable, user, twoFactor } from "./db/schema";
 
-export class AccessError extends Error {
-  constructor(
-    public readonly status: number,
-    public readonly code: string,
-    message: string,
-    public readonly destination?: string,
-  ) {
-    super(message);
-  }
-}
+export { AccessError } from "./errors";
+import { AccessError } from "./errors";
 
 export async function requireAccount(headers: Headers) {
   const account = await getAuth().api.getSession({ headers });

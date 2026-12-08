@@ -1,10 +1,10 @@
 export const clientSections = [
   { slug: "", title: "Overview", live: true },
-  { slug: "engagements", title: "Engagements", live: false },
-  { slug: "work", title: "Work & Tasks", live: false },
-  { slug: "documents", title: "Documents", live: false },
-  { slug: "compliance", title: "Compliance", live: false },
-  { slug: "billing", title: "Billing", live: false },
+  { slug: "engagements", title: "Engagements", live: true },
+  { slug: "work", title: "Work & Tasks", live: true },
+  { slug: "documents", title: "Documents", live: true },
+  { slug: "compliance", title: "Compliance", live: true },
+  { slug: "billing", title: "Billing", live: true },
   { slug: "contacts", title: "Contacts & Access", live: true },
   { slug: "activity", title: "Activity", live: true },
 ] as const;

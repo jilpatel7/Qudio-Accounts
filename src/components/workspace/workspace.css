@@ -3,3 +3,6 @@
 @import "./pages.css";
 @import "./responsive.css";
 @import "../clients/clients.css";
+@import "../operations/operations.css";
+@import "../management/management.css";
+@import "./scrollbars.css";

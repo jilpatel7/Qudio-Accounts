@@ -1,3 +1,4 @@
+import { listMyFirms } from "@/server/firms";
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
 import { firmDashboard } from "@/server/dashboard";
 import "@/components/workspace/workspace.css";
@@ -10,6 +11,7 @@ export default async function FirmLayout({
 }) {
   const { firmId } = await params;
   const data = await firmDashboard(firmId);
+  const workspaces = await listMyFirms(data.account.user.id);
   const format = new Intl.DateTimeFormat("en-IN", {
     day: "numeric",
     month: "short",
@@ -19,9 +21,14 @@ export default async function FirmLayout({
   });
   return (
     <WorkspaceShell
-      firm={data.workspace}
+      firm={{
+        ...data.workspace,
+        hasLogo: data.hasLogo,
+        logoVersion: data.logoVersion,
+      }}
+      workspaces={workspaces}
       account={data.account.user}
-      memberCount={data.memberCount}
+      attentionCounts={data.attentionCounts}
       activity={data.activity.map((item) => ({
         id: item.id,
         title:

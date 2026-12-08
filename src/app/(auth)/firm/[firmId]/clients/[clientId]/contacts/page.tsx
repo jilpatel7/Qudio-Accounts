@@ -1,11 +1,17 @@
-import { ShieldCheck } from "lucide-react";
+import {
+  InvitationList,
+  ClientAccess,
+} from "@/components/management/invitation-list";
+
 import { clientPageContext } from "@/server/clients/pages";
 import { ContactManager } from "@/components/clients/contact-manager";
 import { ClientAssignments } from "@/components/clients/client-assignments";
 export default async function ClientContactsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ firmId: string; clientId: string }>;
+  searchParams: Promise<{ invitationPage?: string; grantPage?: string }>;
 }) {
   const { firmId, clientId } = await params,
     data = await clientPageContext(firmId, clientId),
@@ -19,17 +25,24 @@ export default async function ClientContactsPage({
         contacts={data.contacts}
         canEdit={canEdit}
       />
-      <section className="cl-portal-note">
-        <ShieldCheck size={24} />
-        <div>
-          <h2>Portal access is separate.</h2>
-          <p>
-            Saving a contact does not create a login or grant access. Client
-            portal invitations are coming in the invitation module.
-          </p>
-        </div>
-        <span className="ws-badge">Coming soon</span>
-      </section>
+      {data.canManage && (
+        <>
+          <InvitationList
+            firmId={firmId}
+            clientId={clientId}
+            base={`/firm/${firmId}/clients/${clientId}/contacts`}
+            contacts={data.contacts}
+            editable={canEdit}
+            page={(await searchParams).invitationPage}
+          />
+          <ClientAccess
+            firmId={firmId}
+            clientId={clientId}
+            base={`/firm/${firmId}/clients/${clientId}/contacts`}
+            page={(await searchParams).grantPage}
+          />
+        </>
+      )}
       {canEdit ? (
         <ClientAssignments
           key={`${clientId}:${data.client.version}`}

@@ -1,0 +1,20 @@
+import { createInvitation } from "@/server/management/invitations";
+import { readMutationBody } from "@/server/http";
+import { operationError } from "@/server/operations/response";
+export const runtime = "nodejs";
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ firmId: string }> },
+) {
+  try {
+    const { firmId } = await params;
+    const result = await createInvitation(
+      request.headers,
+      firmId,
+      await readMutationBody(request),
+    );
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    return operationError(error);
+  }
+}

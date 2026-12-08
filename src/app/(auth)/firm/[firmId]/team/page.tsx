@@ -7,6 +7,8 @@ import {
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
+import { MemberForm } from "@/components/management/actions";
+import { InvitationList } from "@/components/management/invitation-list";
 import { firmTeam } from "@/server/dashboard";
 import { displayRole, initials } from "@/components/workspace/modules";
 export const metadata: Metadata = { title: "Team | Qudio Accounts" };
@@ -19,6 +21,7 @@ export default async function TeamPage({
     q?: string | string[];
     role?: string | string[];
     page?: string;
+    invitationPage?: string;
   }>;
 }) {
   const { firmId } = await params;
@@ -108,6 +111,7 @@ export default async function TeamPage({
                 <th scope="col">Role</th>
                 <th scope="col">Joined</th>
                 <th scope="col">Access</th>
+                {data.canManage && <th scope="col">Manage</th>}
               </tr>
             </thead>
             <tbody>
@@ -143,6 +147,22 @@ export default async function TeamPage({
                       Active
                     </span>
                   </td>
+                  {data.canManage && (
+                    <td>
+                      {person.role !== "owner" &&
+                        person.userId !== data.account.user.id &&
+                        (data.workspace.role === "owner" ||
+                          person.role === "member") && (
+                          <MemberForm
+                            firmId={firmId}
+                            id={person.id}
+                            name={person.name}
+                            role={person.role}
+                            owner={data.workspace.role === "owner"}
+                          />
+                        )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -187,6 +207,18 @@ export default async function TeamPage({
           </p>
         </div>
       </div>
+      {data.canManage && (
+        <div className="op-section-heading">
+          <h2>Invite your team</h2>
+        </div>
+      )}
+      {data.canManage && (
+        <InvitationList
+          firmId={firmId}
+          base={base}
+          page={(await searchParams).invitationPage}
+        />
+      )}
     </>
   );
 }

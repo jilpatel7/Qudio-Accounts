@@ -223,6 +223,14 @@
     font-size: 1rem;
     margin-top: 5px;
   }
+  .ws-settings-sections {
+    display: grid;
+    gap: 25px;
+    min-width: 0;
+  }
+  .ws-settings-sections > .ca-settings-section {
+    margin-bottom: 0;
+  }
   .ws-settings-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);

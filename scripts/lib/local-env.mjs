@@ -41,6 +41,18 @@ export function ensureLocalEnv(filename) {
   fill("SMTP_SECURE", () => "false");
   fill("SMTP_FROM", () => "Qudio Accounts <hello@qudio.local>");
 
+  fill("S3_ENDPOINT", () => "http://127.0.0.1:9000");
+  fill("S3_REGION", () => "us-east-1");
+  fill("S3_BUCKET", () => "qudio-documents");
+  fill("S3_FORCE_PATH_STYLE", () => "true");
+  fill("S3_ACCESS_KEY_ID", () => "qudio" + randomBytes(8).toString("hex"));
+  fill("S3_SECRET_ACCESS_KEY", () => randomBytes(32).toString("hex"));
+  fill(
+    "S3_ROOT_ACCESS_KEY_ID",
+    () => "localroot" + randomBytes(8).toString("hex"),
+  );
+  fill("S3_ROOT_SECRET_ACCESS_KEY", () => randomBytes(32).toString("hex"));
+
   const keys = Object.keys(additions);
   if (keys.length) {
     const lines = Object.entries(additions).map(

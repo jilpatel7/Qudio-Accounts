@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { prepareStorageIdentity } from "./lib/storage-env.mjs";
 import { ensureLocalEnv } from "./lib/local-env.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +16,7 @@ try {
   const { values, generatedKeys } = ensureLocalEnv(
     path.join(root, ".env.local"),
   );
+  prepareStorageIdentity(root, values);
   if (generatedKeys.length)
     console.log(
       "Prepared .env.local with generated development credentials. Values are not printed.",
@@ -50,8 +52,10 @@ try {
   }
   if (command === "up") {
     docker([...compose, "up", "-d", "--wait", "--wait-timeout", "60"]);
+    const { checkLocalStorage } = await import("./lib/local-storage.mjs");
+    await checkLocalStorage(values, true);
     console.log(
-      "Qudio PostgreSQL: localhost:5434. Local email inbox: http://localhost:8025.",
+      "Qudio PostgreSQL: localhost:5434. Local inbox: localhost:8025. Private S3: localhost:9000.",
     );
   } else if (command === "down") {
     docker([...compose, "down"]);
@@ -88,7 +92,11 @@ try {
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) throw new Error("The local email inbox is not ready.");
-    console.log("Database application login and local email inbox verified.");
+    const { checkLocalStorage } = await import("./lib/local-storage.mjs");
+    await checkLocalStorage(values);
+    console.log(
+      "Database, local email inbox and private document storage verified.",
+    );
   }
 } catch (error) {
   console.error(error.message);

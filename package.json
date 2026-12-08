@@ -17,10 +17,22 @@
     "db:migrate": "node scripts/migrate.mjs",
     "test:auth": "node scripts/test-auth.mjs",
     "test:firm-security": "node scripts/test-firm-security.mjs",
-    "test:clients": "node scripts/test-clients.mjs"
+    "test:clients": "node scripts/test-clients.mjs",
+    "dev:storage:setup": "node scripts/storage-dev.mjs setup",
+    "dev:storage:check": "node scripts/storage-dev.mjs check",
+    "dev:storage:cleanup": "node scripts/storage-cleanup.mjs",
+    "test:operations": "node scripts/test-operations.mjs",
+    "worker": "node --experimental-strip-types scripts/worker.mjs",
+    "worker:once": "node --experimental-strip-types scripts/worker.mjs --once",
+    "test:management": "node scripts/test-management.mjs",
+    "test:ca": "node scripts/test-ca.mjs",
+    "test:search": "node scripts/test-search.mjs",
+    "test:attention": "node scripts/test-attention.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1185.0",
     "@better-auth/drizzle-adapter": "1.7.29",
+    "@radix-ui/react-dialog": "1.3.2",
     "@radix-ui/react-select": "2.2.5",
     "better-auth": "1.7.29",
     "drizzle-orm": "0.45.4",

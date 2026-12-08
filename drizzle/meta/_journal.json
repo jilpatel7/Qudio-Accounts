@@ -36,6 +36,34 @@
       "when": 1796454818253,
       "tag": "0004_client_management",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796460118638,
+      "tag": "0005_operations_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796468461066,
+      "tag": "0006_access_and_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796485791526,
+      "tag": "0007_ca_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796486299030,
+      "tag": "0008_import_batches",
+      "breakpoints": true
     }
   ]
 }

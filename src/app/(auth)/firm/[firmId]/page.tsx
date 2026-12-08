@@ -6,16 +6,15 @@ import {
   Check,
   Clock3,
   ContactRound,
-  FolderClosed,
   Leaf,
   ListChecks,
-  Mail,
   ReceiptIndianRupee,
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
 import { QudioMark } from "@/components/brand";
 import { firmDashboard } from "@/server/dashboard";
+import { formatOperationDate } from "@/lib/operations";
 import { displayRole } from "@/components/workspace/modules";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard | Qudio Accounts" };
@@ -25,8 +24,15 @@ export default async function FirmDashboardPage({
   params: Promise<{ firmId: string }>;
 }) {
   const { firmId } = await params;
-  const { account, workspace, memberCount, clientSummary, activity } =
-    await firmDashboard(firmId);
+  const {
+    account,
+    workspace,
+    memberCount,
+    clientSummary,
+    activity,
+    workSummary,
+    upcomingWork,
+  } = await firmDashboard(firmId);
   const base = `/firm/${firmId}`;
   const now = new Date();
   const hour = Number(
@@ -199,22 +205,47 @@ export default async function FirmDashboardPage({
               <h2>Work at a glance</h2>
               <p>A clear view of what needs your attention.</p>
             </div>
-            <span className="ws-badge">Coming soon</span>
-          </div>
-          <div className="ws-work-empty">
-            <div className="ws-empty-stack">
-              <span />
-              <span />
-              <FolderClosed size={29} strokeWidth={1.4} />
-            </div>
-            <h3>A little less busywork.</h3>
-            <p>
-              Work items, document requests and upcoming deadlines will have a
-              home here as these modules become available.
-            </p>
-            <Link className="ws-button ws-button-subtle" href={`${base}/work`}>
-              Explore work management
+            <Link className="op-text-link" href={`${base}/work`}>
+              View all work
             </Link>
+          </div>
+          <div className="op-dashboard-work">
+            <div className="op-dashboard-counts">
+              <Link href={`${base}/work`}>
+                <strong>{workSummary.open}</strong>Open work
+              </Link>
+              <Link href={`${base}/work?due=overdue`}>
+                <strong>{workSummary.overdue}</strong>Overdue targets
+              </Link>
+              <Link href={`${base}/work?status=in_review`}>
+                <strong>{workSummary.review}</strong>In review
+              </Link>
+            </div>
+            {upcomingWork.length ? (
+              upcomingWork.map((row) => (
+                <Link
+                  className="op-dashboard-row"
+                  key={row.id}
+                  href={`${base}/work/${row.id}`}
+                >
+                  <div>
+                    <strong>{row.title}</strong>
+                    <span className="op-cell-secondary">{row.clientName}</span>
+                  </div>
+                  <span>{formatOperationDate(row.targetDate)}</span>
+                </Link>
+              ))
+            ) : (
+              <div className="op-empty">
+                <h3>Your next step starts here.</h3>
+                <p>
+                  Create an engagement, then add the work you need to deliver.
+                </p>
+                <Link className="op-text-link" href={`${base}/engagements`}>
+                  Open engagements
+                </Link>
+              </div>
+            )}
           </div>
         </section>
         <section className="ws-panel ws-activity-panel">
@@ -294,25 +325,31 @@ export default async function FirmDashboardPage({
               slug: "billing",
               icon: ReceiptIndianRupee,
               tone: "amber",
-              label: "Coming soon",
+              label: "Invoices, receipts and outstanding fees",
             },
-          ].map((item) => (
-            <Link
-              href={`${base}/${item.slug}`}
-              className="ws-toolkit-card"
-              key={item.slug}
-            >
-              <span className={`ws-toolkit-icon ws-tone-${item.tone}`}>
-                <item.icon size={23} strokeWidth={1.5} />
-              </span>
-              <span className="ws-toolkit-meta">{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <span className="ws-toolkit-link">
-                Open {item.slug === "team" ? "team" : item.slug}
-              </span>
-            </Link>
-          ))}
+          ]
+            .filter(
+              (item) =>
+                item.slug !== "billing" ||
+                ["owner", "admin"].includes(workspace.role),
+            )
+            .map((item) => (
+              <Link
+                href={`${base}/${item.slug}`}
+                className="ws-toolkit-card"
+                key={item.slug}
+              >
+                <span className={`ws-toolkit-icon ws-tone-${item.tone}`}>
+                  <item.icon size={23} strokeWidth={1.5} />
+                </span>
+                <span className="ws-toolkit-meta">{item.label}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span className="ws-toolkit-link">
+                  Open {item.slug === "team" ? "team" : item.slug}
+                </span>
+              </Link>
+            ))}
         </div>
       </section>
     </>

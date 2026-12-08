@@ -1,13 +1,15 @@
 "use client";
+import { WorkspaceSwitcher, type WorkspaceChoice } from "./workspace-switcher";
+import { WorkspaceSearch } from "./workspace-search";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { AttentionCounts } from "@/server/navigation-counts";
 import { useEffect, useRef, useState } from "react";
 import {
   Bell,
   Check,
   ChevronDown,
   ChevronRight,
-  Command,
   Menu,
   Search,
   ShieldCheck,
@@ -19,17 +21,26 @@ import { WorkspaceIcon } from "./icons";
 import { displayRole, initials, workspaceModules } from "./modules";
 
 type Props = {
-  firm: { id: string; name: string; practiceType: string; role: string };
+  firm: {
+    id: string;
+    name: string;
+    practiceType: string;
+    role: string;
+    hasLogo?: boolean;
+    logoVersion?: number;
+  };
+  workspaces: WorkspaceChoice[];
   account: { name: string; email: string };
-  memberCount: number;
+  attentionCounts: AttentionCounts;
   activity: { id: string; title: string; time: string }[];
   children: React.ReactNode;
 };
 
 export function WorkspaceShell({
   firm,
+  workspaces,
   account,
-  memberCount,
+  attentionCounts,
   activity,
   children,
 }: Props) {
@@ -46,10 +57,65 @@ export function WorkspaceShell({
   const profile = useRef<HTMLDetailsElement>(null);
   const updates = useRef<HTMLDetailsElement>(null);
   const [query, setQuery] = useState("");
-  const filtered = workspaceModules.filter((item) =>
-    `${item.label} ${item.description}`
-      .toLowerCase()
-      .includes(query.toLowerCase().trim()),
+  const [counts, setCounts] = useState(attentionCounts);
+  useEffect(() => setCounts(attentionCounts), [attentionCounts]);
+  useEffect(() => {
+    const controller = new AbortController();
+    let loading = false;
+    async function refreshCounts() {
+      if (loading || document.visibilityState === "hidden") return;
+      loading = true;
+      try {
+        const response = await fetch(`/api/firm/${firm.id}/attention`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if ([401, 403, 404].includes(response.status)) {
+          if (!controller.signal.aborted)
+            setCounts({ work: 0, compliance: 0, billing: 0, notifications: 0 });
+          return;
+        }
+        if (response.ok) {
+          const result: AttentionCounts = await response.json();
+          if (!controller.signal.aborted) setCounts(result);
+        }
+      } catch {
+        /* Keep the last known counts on a temporary connection failure. */
+      } finally {
+        loading = false;
+      }
+    }
+    void refreshCounts();
+    const interval = window.setInterval(refreshCounts, 60_000);
+    window.addEventListener("focus", refreshCounts);
+    document.addEventListener("visibilitychange", refreshCounts);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refreshCounts);
+      document.removeEventListener("visibilitychange", refreshCounts);
+    };
+  }, [firm.id, pathname, attentionCounts]);
+  const badges: Partial<
+    Record<string, { count: number; label: string; urgent?: boolean }>
+  > = {
+    work: { count: counts.work, label: "pending work items" },
+    compliance: {
+      count: counts.compliance,
+      label: "overdue filing and statutory deadlines",
+      urgent: true,
+    },
+    billing: { count: counts.billing, label: "invoices with unpaid balances" },
+    notifications: {
+      count: counts.notifications,
+      label: "unread notifications",
+    },
+  };
+
+  const permittedModules = workspaceModules.filter(
+    (item) =>
+      !["billing", "automations"].includes(item.slug) ||
+      ["owner", "admin"].includes(firm.role),
   );
   function openSearch() {
     setQuery("");
@@ -76,46 +142,46 @@ export function WorkspaceShell({
   function navigation() {
     return (
       <>
-        <Link
-          href="/app"
-          className="ws-firm-switch"
-          onClick={() => mobile.current?.close()}
-        >
-          <span className="ws-firm-avatar">{initials(firm.name)}</span>
-          <span>
-            <strong>{firm.name}</strong>
-            <small>
-              {firm.practiceType === "solo" ? "Solo practice" : "Team practice"}
-            </small>
-          </span>
-          <ChevronDown size={15} />
-        </Link>
+        <WorkspaceSwitcher
+          firm={firm}
+          workspaces={workspaces}
+          onSwitch={() => mobile.current?.close()}
+        />
         <nav className="ws-nav" aria-label="Firm navigation">
           {["Workspace", "Practice", "Manage"].map((group) => (
             <div className="ws-nav-group" key={group}>
               <p>{group}</p>
               <ul>
-                {workspaceModules
+                {permittedModules
                   .filter((item) => item.group === group)
-                  .map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        href={item.slug ? `${base}/${item.slug}` : base}
-                        aria-current={
-                          current.slug === item.slug ? "page" : undefined
-                        }
-                        onClick={() => mobile.current?.close()}
-                      >
-                        <WorkspaceIcon name={item.icon} />
-                        <span>{item.label}</span>
-                        {item.slug === "team" ? (
-                          <small className="ws-nav-count">{memberCount}</small>
-                        ) : !item.available ? (
-                          <small className="ws-nav-soon">Soon</small>
-                        ) : null}
-                      </Link>
-                    </li>
-                  ))}
+                  .map((item) => {
+                    const badge = badges[item.slug];
+                    return (
+                      <li key={item.slug}>
+                        <Link
+                          href={item.slug ? `${base}/${item.slug}` : base}
+                          aria-current={
+                            current.slug === item.slug ? "page" : undefined
+                          }
+                          onClick={() => mobile.current?.close()}
+                        >
+                          <WorkspaceIcon name={item.icon} />
+                          <span>{item.label}</span>
+                          {badge && badge.count > 0 ? (
+                            <small
+                              className={`ws-nav-count${badge.urgent ? " ws-nav-count-alert" : ""}`}
+                              title={`${badge.count} ${badge.label}`}
+                              aria-label={`${badge.count} ${badge.label}`}
+                            >
+                              {badge.count > 99 ? "99+" : badge.count}
+                            </small>
+                          ) : !item.available ? (
+                            <small className="ws-nav-soon">Soon</small>
+                          ) : null}
+                        </Link>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           ))}
@@ -167,7 +233,7 @@ export function WorkspaceShell({
               onClick={openSearch}
             >
               <Search size={16} />
-              <span>Jump to a page...</span>
+              <span>Search your workspace...</span>
               <kbd>Ctrl K</kbd>
             </button>
             <details className="ws-header-popover" ref={updates}>
@@ -179,6 +245,9 @@ export function WorkspaceShell({
               </summary>
               <div className="ws-popover">
                 <h2>Workspace activity</h2>
+                <Link className="op-text-link" href={`${base}/notifications`}>
+                  Open notification inbox
+                </Link>
                 {activity.length ? (
                   activity.map((item) => (
                     <div className="ws-notification" key={item.id}>
@@ -211,7 +280,6 @@ export function WorkspaceShell({
                 <span className="ws-account-email">{account.email}</span>
                 <Link href={`${base}/settings`}>Firm settings</Link>
                 <Link href="/onboarding/security">Account security</Link>
-                <Link href="/app">Switch workspace</Link>
                 <SignOutButton />
               </div>
             </details>
@@ -257,64 +325,13 @@ export function WorkspaceShell({
           {navigation()}
         </div>
       </dialog>
-      <dialog
-        className="ws-search-dialog"
-        ref={search}
-        aria-labelledby="workspace-search-title"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) search.current?.close();
-        }}
-      >
-        <div className="ws-search-heading">
-          <Search size={20} />
-          <label
-            id="workspace-search-title"
-            className="ws-visually-hidden"
-            htmlFor="workspace-search"
-          >
-            Find a workspace page
-          </label>
-          <input
-            id="workspace-search"
-            placeholder="Where would you like to go?"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            autoComplete="off"
-          />
-          <button
-            className="ws-icon-button"
-            type="button"
-            aria-label="Close search"
-            onClick={() => search.current?.close()}
-          >
-            <X size={18} />
-          </button>
-        </div>
-        <div className="ws-search-results">
-          {filtered.length ? (
-            filtered.map((item) => (
-              <Link
-                key={item.slug}
-                href={item.slug ? `${base}/${item.slug}` : base}
-                onClick={() => search.current?.close()}
-              >
-                <WorkspaceIcon name={item.icon} />
-                <span>
-                  <strong>{item.label}</strong>
-                  <small>{item.description}</small>
-                </span>
-                {!item.available && <span className="ws-badge">Soon</span>}
-              </Link>
-            ))
-          ) : (
-            <p>No pages found. Try another name.</p>
-          )}
-        </div>
-        <div className="ws-search-hint">
-          <Command size={13} />
-          Navigate with Tab. Press Enter to open or Esc to close.
-        </div>
-      </dialog>
+      <WorkspaceSearch
+        firmId={firm.id}
+        role={firm.role}
+        dialog={search}
+        query={query}
+        onQueryChange={setQuery}
+      />
     </div>
   );
 }

@@ -25,7 +25,7 @@ export const workspaceModules = [
     label: "Engagements",
     icon: "BriefcaseBusiness",
     group: "Workspace",
-    available: false,
+    available: true,
     description: "Keep every client service connected to the work it creates.",
     features: [
       "Services by client",
@@ -38,7 +38,7 @@ export const workspaceModules = [
     label: "Work & Tasks",
     icon: "ListChecks",
     group: "Workspace",
-    available: false,
+    available: true,
     description:
       "A clear view of what needs doing, who owns it and when it is due.",
     features: [
@@ -52,7 +52,7 @@ export const workspaceModules = [
     label: "Documents",
     icon: "FolderClosed",
     group: "Workspace",
-    available: false,
+    available: true,
     description:
       "Bring document requests, submissions and review into one place.",
     features: [
@@ -66,7 +66,7 @@ export const workspaceModules = [
     label: "Compliance Calendar",
     icon: "CalendarDays",
     group: "Practice",
-    available: false,
+    available: true,
     description: "Keep statutory deadlines and your internal targets in view.",
     features: [
       "Client-specific deadlines",
@@ -79,7 +79,7 @@ export const workspaceModules = [
     label: "Billing & Collections",
     icon: "ReceiptIndianRupee",
     group: "Practice",
-    available: false,
+    available: true,
     description: "A clear home for your professional fees and collections.",
     features: [
       "Client invoices",
@@ -94,6 +94,30 @@ export const workspaceModules = [
     group: "Practice",
     available: true,
     description: "The people who share your practice.",
+  },
+  {
+    slug: "automations",
+    label: "Automations",
+    icon: "ListChecks",
+    group: "Manage",
+    available: true,
+    description: "Recurring work and reminder delivery.",
+  },
+  {
+    slug: "reports",
+    label: "Reports",
+    icon: "LayoutDashboard",
+    group: "Manage",
+    available: true,
+    description: "Workload, deadlines and collections.",
+  },
+  {
+    slug: "notifications",
+    label: "Notifications",
+    icon: "CalendarDays",
+    group: "Manage",
+    available: true,
+    description: "Your authorized reminders and updates.",
   },
   {
     slug: "settings",

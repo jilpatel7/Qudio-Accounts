@@ -175,6 +175,11 @@
     color: #607450;
     background: #f4f8ef;
   }
+  .ws-nav-count-alert {
+    background: #fbf1e6;
+    border-color: #e9d6bb;
+    color: #80582d;
+  }
   .ws-sidebar-security {
     display: flex;
     align-items: center;
@@ -311,8 +316,14 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
     cursor: pointer;
     list-style: none;
+  }
+  .ws-profile summary:hover,
+  .ws-profile summary:focus-visible {
+    background: #f0f5e9;
   }
   .ws-profile summary::-webkit-details-marker {
     display: none;
@@ -554,6 +565,14 @@
     padding: 0;
     box-shadow: 0 24px 90px #19332245;
   }
+  .ws-search-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .ws-search-heading,
+  .ws-search-hint {
+    flex-shrink: 0;
+  }
   .ws-search-heading {
     display: flex;
     align-items: center;
@@ -577,6 +596,7 @@
   }
   .ws-search-results {
     padding: 10px;
+    min-height: 0;
     max-height: 55svh;
     overflow: auto;
   }
@@ -588,8 +608,29 @@
     border-radius: 7px;
     color: #60794d;
   }
-  .ws-search-results > a:hover {
+  .ws-search-results > a:hover,
+  .ws-search-results > a:focus-visible {
     background: #eff5e7;
+  }
+  .ws-search-results > a > svg {
+    flex-shrink: 0;
+  }
+  .ws-search-results strong,
+  .ws-search-results small {
+    overflow-wrap: anywhere;
+  }
+  .ws-search-status {
+    padding: 0 13px;
+    color: #667557;
+    font-size: 0.8125rem;
+  }
+  .ws-search-status:empty {
+    display: none;
+  }
+  .ws-search-more {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
   }
   .ws-search-results > a > span:nth-child(2) {
     flex: 1;
@@ -620,5 +661,61 @@
     color: #667656;
     font-size: 0.75rem;
     padding: 12px 22px;
+  }
+}
+
+@layer components {
+  .ws-workspace-trigger {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    justify-content: flex-start;
+  }
+  .ws-workspace-trigger .ws-firm-avatar {
+    overflow: visible;
+  }
+  .ws-workspace-trigger .ws-workspace-current {
+    min-width: 0;
+    flex: 1;
+  }
+  .ws-workspace-current > span {
+    display: block;
+  }
+  .ws-workspace-menu {
+    width: var(--radix-select-trigger-width);
+    min-width: 230px;
+    max-width: min(360px, calc(100vw - 24px));
+  }
+  .ws-workspace-option {
+    min-height: 58px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .ws-workspace-option > span:first-child {
+    min-width: 0;
+  }
+  .ws-workspace-option strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
+  .ws-workspace-option small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #687362;
+  }
+  .ws-workspace-option[data-disabled] {
+    opacity: 1;
+    background: #f3f7ed;
+  }
+  .ws-workspace-note {
+    margin: 5px 10px 8px;
+    padding-top: 10px;
+    border-top: 1px solid #e5ecdd;
+    color: #687362;
+    font-size: 0.75rem;
+    line-height: 1.6;
   }
 }

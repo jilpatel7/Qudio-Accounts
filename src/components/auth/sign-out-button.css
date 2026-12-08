@@ -1,0 +1,28 @@
+@layer components {
+  .signout-dialog {
+    width: min(440px, calc(100vw - 32px));
+  }
+  .signout-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .signout-dialog-actions .button {
+    min-height: 42px;
+    padding: 10px 18px;
+  }
+  .signout-dialog-actions .button:not(.button-dark) {
+    border-color: #dce5d4;
+    background: #fff;
+    color: #4d6841;
+  }
+  .signout-dialog-actions .button:not(.button-dark):hover {
+    background: #f0f5e9;
+  }
+  .signout-dialog-actions .button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}

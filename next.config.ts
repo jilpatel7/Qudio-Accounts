@@ -3,7 +3,12 @@ const config: NextConfig = {
   images: { unoptimized: true },
   logging: {
     incomingRequests: {
-      ignore: [/\/api\/auth\//, /\/reset-password/, /\/clients(?:\/|\?|$)/],
+      ignore: [
+        /\/api\/auth\//,
+        /\/reset-password/,
+        /\/invitations(?:\/|\?|$)/,
+        /\/clients(?:\/|\?|$)/,
+      ],
     },
   },
 };
