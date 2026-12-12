@@ -26,6 +26,7 @@ import {
   ReversePaymentForm,
   PrintInvoice,
 } from "./invoice-form";
+import { PublicationPanel } from "@/components/portal/publication-panel";
 type Party = {
   name: string;
   address?: string | null;
@@ -215,6 +216,15 @@ export async function InvoiceDetail({
           }
         />
         <ArchivedNotice archived={readOnly} />
+        {!readOnly && r.number && r.state !== "draft" && (
+          <PublicationPanel
+            firmId={firmId}
+            clientId={r.clientId}
+            kind="invoice"
+            resourceId={id}
+            defaultTitle={r.number}
+          />
+        )}
       </div>
       <section className="ws-panel ca-invoice-paper">
         <div className="ca-invoice-paper-top">

@@ -54,6 +54,7 @@ export const invoice = pgTable(
       name: "invoice_client_fk",
     }).onDelete("cascade"),
     unique("invoice_scope_unique").on(t.firmId, t.id),
+    unique("invoice_portal_scope_unique").on(t.firmId, t.clientId, t.id),
     uniqueIndex("invoice_request_unique").on(t.firmId, t.requestId),
     uniqueIndex("invoice_number_unique").on(t.firmId, t.number),
     index("invoice_due_idx").on(t.firmId, t.state, t.dueDate),

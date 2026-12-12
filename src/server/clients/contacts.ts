@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, count, eq, ne, sql } from "drizzle-orm";
 import { getDatabase } from "../db";
 import { clientContact } from "../db/client-schema";
+import { accessInvitation, clientGrant } from "../db/access-schema";
 import { AccessError } from "../access";
 import { contactProfile, inputVersion } from "@/lib/client-validation";
 import { clientLog, clientManager, lockClient } from "./writes";
@@ -95,6 +96,8 @@ export async function saveContact(
           .insert(clientContact)
           .values({ id: randomUUID(), firmId, clientId, ...profile, isPrimary })
           .returning();
+    if (existing && existing.email !== profile.email)
+      await revokeContactAccess(tx, firmId, clientId, existing.email);
     await clientLog(
       tx,
       context,
@@ -136,6 +139,7 @@ export async function deleteContact(
         "STALE_CONTACT",
         "This contact changed. Reload before removing it.",
       );
+    await revokeContactAccess(tx, firmId, clientId, record.email);
     await tx.delete(clientContact).where(eq(clientContact.id, contactId));
     if (record.isPrimary) {
       const [next] = await tx
@@ -157,4 +161,38 @@ export async function deleteContact(
     await clientLog(tx, context, clientId, "contact.removed");
     return { removed: true };
   });
+}
+async function revokeContactAccess(
+  tx: Parameters<
+    Parameters<ReturnType<typeof getDatabase>["transaction"]>[0]
+  >[0],
+  firmId: string,
+  clientId: string,
+  email: string,
+) {
+  await tx
+    .update(clientGrant)
+    .set({ revokedAt: new Date(), version: sql`${clientGrant.version}+1` })
+    .where(
+      and(
+        eq(clientGrant.firmId, firmId),
+        eq(clientGrant.clientId, clientId),
+        eq(clientGrant.email, email),
+      ),
+    );
+  await tx
+    .update(accessInvitation)
+    .set({
+      state: "revoked",
+      version: sql`${accessInvitation.version}+1`,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(accessInvitation.firmId, firmId),
+        eq(accessInvitation.clientId, clientId),
+        eq(accessInvitation.email, email),
+        eq(accessInvitation.state, "pending"),
+      ),
+    );
 }

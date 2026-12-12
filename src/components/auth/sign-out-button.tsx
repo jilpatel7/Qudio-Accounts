@@ -10,7 +10,11 @@ import {
 } from "@/components/ui/dialog";
 import "./sign-out-button.css";
 
-export function SignOutButton() {
+export function SignOutButton({
+  destination = "/login",
+}: {
+  destination?: string;
+}) {
   const router = useRouter();
   const dialogId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -30,7 +34,7 @@ export function SignOutButton() {
         setError("Couldn’t sign out. Please try again.");
         return;
       }
-      router.replace("/login");
+      router.replace(destination);
       router.refresh();
     } catch {
       setError("Couldn’t connect. Please try again.");

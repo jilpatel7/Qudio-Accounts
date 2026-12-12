@@ -11,6 +11,7 @@ import { RequestForm } from "./request-form";
 import { StatusAction, UploadForm } from "./actions";
 import { DetailHeader, Details, Detail, ArchivedNotice } from "./detail-shell";
 import { FileList } from "./directories";
+import { PublicationPanel } from "@/components/portal/publication-panel";
 export async function RequestDetail({
   firmId,
   id,
@@ -60,6 +61,15 @@ export async function RequestDetail({
         }
       />
       <ArchivedNotice archived={!!context.clientArchivedAt} />
+      {context.canManage && !context.clientArchivedAt && (
+        <PublicationPanel
+          firmId={firmId}
+          clientId={row.clientId}
+          kind="request"
+          resourceId={id}
+          defaultTitle={row.title}
+        />
+      )}
       <section className="ws-panel op-card op-request-summary">
         <div>
           <h2>What we need</h2>

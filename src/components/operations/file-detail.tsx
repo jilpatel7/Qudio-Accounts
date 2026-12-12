@@ -9,6 +9,7 @@ import { reviewStatuses } from "@/lib/operations";
 import { ReviewForm, UploadForm } from "./actions";
 import { DetailHeader, ArchivedNotice } from "./detail-shell";
 import { History, Table, Pagination, fileSize } from "./list-shell";
+import { PublicationPanel } from "@/components/portal/publication-panel";
 export async function FileDetail({
   firmId,
   id,
@@ -94,6 +95,10 @@ export async function FileDetail({
                   {row.originalName} &middot; {fileSize(row.size)}
                 </span>
                 <span className="op-cell-secondary">
+                  {row.portalSource ? "Client portal upload" : "Staff upload"} ·{" "}
+                  {row.uploadedBy}
+                </span>
+                <span className="op-cell-secondary">
                   {row.createdAt.toLocaleDateString("en-IN", {
                     timeZone: context.workspace.timeZone,
                   })}
@@ -146,6 +151,27 @@ export async function FileDetail({
           data={data}
         />
       </section>
+      {context.canManage && !context.clientArchivedAt && (
+        <details className="ws-panel op-card">
+          <summary>Share exact file versions / client-facing feedback</summary>
+          {data.records.map((row) => (
+            <div key={row.id}>
+              <h3>
+                Version {row.ordinal} · {row.originalName}
+              </h3>
+              <PublicationPanel
+                firmId={firmId}
+                clientId={file.clientId}
+                kind="version"
+                resourceId={row.id}
+                defaultTitle={row.originalName}
+                publication={row.publication}
+                clientSubmission={row.portalSource}
+              />
+            </div>
+          ))}
+        </details>
+      )}
       <div className="op-section-heading">
         <h2>Review & upload trail</h2>
       </div>

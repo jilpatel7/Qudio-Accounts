@@ -9,11 +9,15 @@ import { PasswordField } from "./password-field";
 export function AccountForm({
   mode,
   verified = false,
+  portal = false,
 }: {
   mode: "register" | "login";
   verified?: boolean;
+  portal?: boolean;
 }) {
   const router = useRouter();
+  const loginPath = portal ? "/portal/login" : "/login";
+  const verificationDestination = `${loginPath}?verified=1`;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [registeredEmail, setRegisteredEmail] = useState("");
@@ -42,7 +46,7 @@ export function AccountForm({
           name,
           email,
           password,
-          callbackURL: "/login?verified=1",
+          callbackURL: verificationDestination,
         });
         if (result.error) {
           setError(
@@ -90,7 +94,7 @@ export function AccountForm({
     try {
       const result = await authClient.sendVerificationEmail({
         email: registeredEmail,
-        callbackURL: "/login?verified=1",
+        callbackURL: verificationDestination,
       });
       if (result.error)
         setError("Please wait a minute before requesting another email.");
@@ -125,7 +129,7 @@ export function AccountForm({
             {error}
           </p>
         )}
-        <Link href="/login" className="button button-dark auth-submit">
+        <Link href={loginPath} className="button button-dark auth-submit">
           Continue to sign in
         </Link>
         <button
@@ -209,14 +213,25 @@ export function AccountForm({
               : "Sign in"}
         </button>
       </form>
-      <p className="auth-alternate">
-        {mode === "register"
-          ? "Already have an account? "
-          : "New to Qudio Accounts? "}
-        <Link href={mode === "register" ? "/login" : "/register"}>
-          {mode === "register" ? "Sign in" : "Create an account"}
-        </Link>
-      </p>
+      {!portal && (
+        <p className="auth-alternate">
+          {mode === "register"
+            ? "Already have an account? "
+            : "New to Qudio Accounts? "}
+          <Link href={mode === "register" ? "/login" : "/register"}>
+            {mode === "register" ? "Sign in" : "Create an account"}
+          </Link>
+        </p>
+      )}
+      {portal && (
+        <p className="auth-alternate">
+          {mode === "register" ? (
+            <Link href={loginPath}>Already have an account? Sign in</Link>
+          ) : (
+            "New here? Open the invitation email from your CA firm to create your password."
+          )}
+        </p>
+      )}
       {mode === "register" && (
         <p className="auth-small-print">
           Client or employee? If you received an invitation, use its link to

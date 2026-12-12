@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { getDatabase } from "../db";
 import {
@@ -11,8 +11,8 @@ import {
 import { AccessError } from "../access";
 import { opaqueId } from "@/lib/operations";
 import { requestKey } from "@/lib/client-validation";
-import { MAX_FILE_BYTES, validateDocumentFile } from "@/lib/document-files";
-import { readBoundedBody, requireMutationOrigin } from "../http";
+import { requireMutationOrigin } from "../http";
+import { readDocumentUpload } from "./upload-body";
 import { putPrivateFile, deletePrivateFile } from "../storage";
 import { canPrepare, canReview, requireWork } from "./access";
 import {
@@ -115,37 +115,9 @@ export async function uploadDocument(
   workId: string,
 ) {
   requireMutationOrigin(request);
-  const context = await requireWork(request.headers, firmId, workId),
-    contentType = request.headers.get("content-type") ?? "";
-  if (!contentType.startsWith("multipart/form-data;"))
-    throw new AccessError(
-      415,
-      "MULTIPART_REQUIRED",
-      "Choose a file to upload.",
-    );
-  const bytes = await readBoundedBody(request, MAX_FILE_BYTES + 65_536);
-  let form: FormData;
-  try {
-    form = await new Response(bytes, {
-      headers: { "content-type": contentType },
-    }).formData();
-  } catch {
-    throw new AccessError(
-      400,
-      "INVALID_UPLOAD",
-      "The upload could not be read.",
-    );
-  }
-  const file = form.get("file");
-  if (!(file instanceof File) || form.getAll("file").length !== 1)
-    throw new AccessError(
-      400,
-      "ONE_FILE_REQUIRED",
-      "Choose one file at a time.",
-    );
-  const contents = new Uint8Array(await file.arrayBuffer()),
-    profile = validateDocumentFile(file.name, contents),
-    checksum = createHash("sha256").update(contents).digest("hex");
+  const context = await requireWork(request.headers, firmId, workId);
+  const { form, contents, profile, checksum } =
+    await readDocumentUpload(request);
   const key = requestKey({ requestId: form.get("requestKey") }),
     requestId = opaqueId(form.get("requestId"), "Document request"),
     documentId = opaqueId(form.get("documentId"), "File");
@@ -296,7 +268,7 @@ export async function uploadDocument(
     );
   }
 }
-async function cleanupUpload(upload: Upload) {
+export async function cleanupUpload(upload: Upload) {
   const db = getDatabase();
   const [claimed] = await db
     .update(documentUpload)

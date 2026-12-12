@@ -36,6 +36,11 @@ export const documentRequest = pgTable(
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
   },
   (table) => [
+    unique("request_portal_scope_unique").on(
+      table.firmId,
+      table.clientId,
+      table.id,
+    ),
     unique("request_scope_unique").on(
       table.firmId,
       table.clientId,
@@ -132,6 +137,7 @@ export const documentUpload = pgTable(
     uploadedBy: text("uploaded_by")
       .notNull()
       .references(() => user.id),
+    portalSource: boolean("portal_source").notNull().default(false),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
   (table) => [
@@ -197,6 +203,11 @@ export const documentVersion = pgTable(
       name: "version_upload_fk",
     }),
     uniqueIndex("document_ordinal_unique").on(table.documentId, table.ordinal),
+    unique("version_portal_scope_unique").on(
+      table.firmId,
+      table.clientId,
+      table.id,
+    ),
     uniqueIndex("version_upload_unique").on(table.uploadId),
     check(
       "document_review_status_check",

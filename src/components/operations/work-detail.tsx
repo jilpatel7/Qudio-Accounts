@@ -16,6 +16,7 @@ import { NotesForm, StatusAction, UploadForm } from "./actions";
 import { DetailHeader, Details, Detail, ArchivedNotice } from "./detail-shell";
 import { RequestList, FileList } from "./directories";
 import { History } from "./list-shell";
+import { PublicationPanel } from "@/components/portal/publication-panel";
 export async function WorkDetail({
   firmId,
   id,
@@ -95,6 +96,15 @@ export async function WorkDetail({
         }
       />
       <ArchivedNotice archived={!!context.clientArchivedAt} />
+      {context.canManage && !context.clientArchivedAt && (
+        <PublicationPanel
+          firmId={firmId}
+          clientId={row.clientId}
+          kind="work"
+          resourceId={id}
+          defaultTitle={row.title}
+        />
+      )}
       <div className="op-detail-grid">
         <section className="ws-panel op-card">
           <h2>Ownership & timing</h2>

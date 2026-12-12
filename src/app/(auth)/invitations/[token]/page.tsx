@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getAuth } from "@/server/auth";
-import { invitationReview } from "@/server/management/invitations";
+import {
+  invitationReview,
+  invitationKind,
+} from "@/server/management/invitations";
 import { accountSecurity, AccessError } from "@/server/access";
 import {
   InvitationEntry,
@@ -26,9 +29,13 @@ export default async function Page({
     );
   const h = await headers(),
     account = await getAuth().api.getSession({ headers: h });
+  const guestKind = !account ? await invitationKind(token) : null;
   let record,
     secured = false,
     error = "";
+  if (!account && !guestKind)
+    error =
+      "This invitation has expired or is no longer available. Ask your firm for a new invitation.";
   if (account) {
     try {
       const result = await invitationReview(h, token);
@@ -58,7 +65,7 @@ export default async function Page({
         <InvitationEntry
           token={token}
           authenticated={!!account}
-          staff={record?.kind === "staff"}
+          staff={record?.kind === "staff" || guestKind === "staff"}
           secured={secured}
         />
       )}

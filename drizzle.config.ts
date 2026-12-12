@@ -21,6 +21,7 @@ export default defineConfig({
     "./src/server/db/settings-schema.ts",
     "./src/server/db/billing-schema.ts",
     "./src/server/db/automation-schema.ts",
+    "./src/server/db/portal-schema.ts",
   ],
   out: "./drizzle",
   dbCredentials: { url: process.env.DATABASE_URL },

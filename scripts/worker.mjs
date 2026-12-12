@@ -10,6 +10,7 @@ const { generateRecurring } = await import(
 const { queueReminders } = await import(
   "../src/server/automation/reminders.ts"
 );
+const { queuePortalReminders } = await import("../src/server/portal/mail.ts");
 const once = process.argv.includes("--once");
 let running = true;
 process.on("SIGINT", () => {
@@ -21,10 +22,12 @@ process.on("SIGTERM", () => {
 do {
   try {
     const recurring = await generateRecurring(firmId),
-      reminders = await queueReminders(firmId);
+      reminders = await queueReminders(firmId),
+      portalReminders = await queuePortalReminders(firmId);
     const result = {
       ...recurring,
       ...reminders,
+      ...portalReminders,
       ...(await deliverMailBatch(20, firmId)),
     };
     if (once || result.sent || result.failed || result.cancelled)

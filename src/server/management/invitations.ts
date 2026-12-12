@@ -289,6 +289,21 @@ export async function changeInvitation(
     return { id: saved.id, state: saved.state, version: saved.version };
   });
 }
+export async function invitationKind(token: string) {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
+  const [record] = await getDatabase()
+    .select({ kind: accessInvitation.kind })
+    .from(accessInvitation)
+    .where(
+      and(
+        eq(accessInvitation.tokenHash, digest(token)),
+        eq(accessInvitation.state, "pending"),
+        gt(accessInvitation.expiresAt, new Date()),
+      ),
+    )
+    .limit(1);
+  return record?.kind ?? null;
+}
 export async function invitationReview(headers: Headers, token: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token))
     throw new AccessError(

@@ -14,6 +14,7 @@ import { getDatabase } from "../db";
 import { member, user } from "../db/schema";
 import { clientAssignment } from "../db/client-schema";
 import { documentVersion, documentUpload } from "../db/document-schema";
+import { portalPublication } from "../db/portal-schema";
 import { operationEvent } from "../db/operations-schema";
 import { requireDocument, isManager } from "./access";
 import { requireFirm } from "../firms";
@@ -51,12 +52,19 @@ export async function fileHistory(
       reviewedAt: documentVersion.reviewedAt,
       reviewer: user.name,
       originalName: documentUpload.originalName,
+      portalSource: documentUpload.portalSource,
+      uploadedBy: sql<string>`(select name from "user" where id=${documentUpload.uploadedBy})`,
+      publication: portalPublication,
       size: documentUpload.size,
       createdAt: documentVersion.createdAt,
     })
     .from(documentVersion)
     .innerJoin(documentUpload, eq(documentUpload.id, documentVersion.uploadId))
     .leftJoin(user, eq(user.id, documentVersion.reviewedBy))
+    .leftJoin(
+      portalPublication,
+      eq(portalPublication.versionId, documentVersion.id),
+    )
     .where(condition)
     .orderBy(desc(documentVersion.ordinal))
     .limit(20)

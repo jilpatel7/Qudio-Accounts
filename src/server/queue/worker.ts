@@ -1,4 +1,5 @@
 import { reminderDeliverable } from "../automation/reminders";
+import { portalMailDeliverable } from "../portal/mail";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
@@ -109,6 +110,27 @@ export async function deliverMailBatch(limit = 20, firmId?: string) {
       const payload: MailPayload = JSON.parse(
         await symmetricDecrypt({ key: config.secret, data: job.payload }),
       );
+      if (
+        ["portal_update", "portal_due"].includes(job.kind) &&
+        !(await portalMailDeliverable(
+          job.firmId,
+          job.entityId!,
+          job.entityVersion!,
+          payload,
+        ))
+      ) {
+        await db
+          .update(mailJob)
+          .set({
+            state: "cancelled",
+            payload: "",
+            leaseUntil: null,
+            leaseToken: null,
+          })
+          .where(claim);
+        cancelled++;
+        continue;
+      }
       if (
         job.kind.endsWith("_reminder") &&
         !(await reminderDeliverable(

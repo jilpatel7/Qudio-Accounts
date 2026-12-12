@@ -168,3 +168,8 @@ Migration 0004 adds only application-domain tables. Client invitation sending/ac
 ## Current CA completion status
 
 The later [CA completion plan](CA_COMPLETION_PLAN.md) supersedes the earlier milestone notes above. Staff and client invitations, grant acceptance/revocation, staff role/removal controls, private logos, billing preferences, operational record search, compliance, billing/collections, CSV import, recurring work and staff reminders are implemented locally. Client portal/email-OTP UX and release readiness remain separate phases. Invitations survive login/MFA through a pending-destination cookie; that cookie never grants access, and acceptance always rechecks identity and current authority.
+
+
+## Client portal authentication follow-up
+
+The client portal now reuses Better Auth email/password signup, verification, login and password recovery. The user selected password creation through invitations instead of the earlier email-OTP proposal. /portal/login is the returning-client entry point; accepted live grants authorize portal pages independently of staff memberships. Client-only accounts skip staff MFA/firm onboarding, while staff workspace entry retains mandatory MFA. See [the portal implementation plan](CLIENT_PORTAL_IMPLEMENTATION_PLAN.md) for the current flow and validation; earlier pending-milestone notes are historical.

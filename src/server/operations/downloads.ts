@@ -35,6 +35,13 @@ export async function downloadDocument(
       "FILE_NOT_FOUND",
       "This file version is unavailable.",
     );
+  return privateDownload(row);
+}
+export async function privateDownload(row: {
+  key: string;
+  name: string;
+  size: number;
+}) {
   try {
     const object = await getPrivateFile(row.key);
     if (!object.Body) throw new Error();

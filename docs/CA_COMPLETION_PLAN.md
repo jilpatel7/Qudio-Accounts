@@ -60,3 +60,8 @@ Issued invoices use integer-paise calculations, a firm prefix, financial-year la
 Reports export at most 5,000 matching records per request and neutralize spreadsheet formula prefixes. CSV import is capped at 200 rows/256 KB, requires a preview and explicit confirmation, and uses a persisted batch digest to reject request-ID reuse with changed contents. Calendar month views show up to 500 events with an explicit notice and a paginated full list.
 
 Interactive browser/mobile/keyboard QA is not certified by the automated server-rendering checks. No production hosting or external provider rollout is included.
+
+
+## Client portal follow-up
+
+The subsequent client milestone is implemented with invitation-based password setup and email/password login (the user selected this instead of the original OTP proposal). See [the client portal implementation plan](CLIENT_PORTAL_IMPLEMENTATION_PLAN.md) for sharing rules, client journeys and current verification. The earlier CA delivery verification above remains a historical record.

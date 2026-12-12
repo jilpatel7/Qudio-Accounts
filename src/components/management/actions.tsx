@@ -204,15 +204,18 @@ export function InvitationEntry({
     <div className="op-action-row">
       {!authenticated ? (
         <>
-          <Button disabled={busy} onClick={() => continueTo("/login")}>
+          <Button
+            disabled={busy}
+            onClick={() => continueTo(staff ? "/login" : "/portal/login")}
+          >
             Sign in to review
           </Button>
           <Button
             variant="secondary"
             disabled={busy}
-            onClick={() => continueTo("/register")}
+            onClick={() => continueTo(staff ? "/register" : "/portal/register")}
           >
-            Create an account
+            {staff ? "Create an account" : "Create your password"}
           </Button>
         </>
       ) : staff && !secured ? (
@@ -232,7 +235,7 @@ export function InvitationEntry({
               router.replace(
                 result.kind === "staff"
                   ? `/firm/${result.firmId}`
-                  : "/invitations/accepted",
+                  : `/portal/${result.firmId}/${result.clientId}`,
               );
               router.refresh();
             } catch (e) {
