@@ -39,7 +39,7 @@
     "better-auth": "1.7.29",
     "drizzle-orm": "0.45.4",
     "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.25.0.tgz",
-    "next": "https://registry.npmjs.org/next/-/next-16.4.0.tgz",
+    "next": "https://registry.npmjs.org/next/-/next-16.4.5.tgz",
     "nodemailer": "10.6.3",
     "pg": "8.23.1",
     "qrcode": "https://registry.npmjs.org/qrcode/-/qrcode-1.5.4.tgz",
@@ -66,7 +66,7 @@
       "p-try": "https://registry.npmjs.org/p-try/-/p-try-2.2.0.tgz"
     },
     "scheduler": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
-    "@next/env": "https://registry.npmjs.org/@next/env/-/env-16.4.0.tgz",
-    "@next/swc-win32-x64-msvc": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.0.tgz"
+    "@next/env": "https://registry.npmjs.org/@next/env/-/env-16.4.5.tgz",
+    "@next/swc-win32-x64-msvc": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.5.tgz"
   }
 }

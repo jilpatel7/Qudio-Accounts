@@ -81,10 +81,6 @@
       left: calc(50% - 11px);
       bottom: 0;
     }
-    .ribbon-field {
-      opacity: 0.52;
-      transform: translate(-49%, -50%) rotate(-40deg) scale(0.78);
-    }
     .hero .ribbon-fog {
       background:
         radial-gradient(ellipse at 50% 48%, #fafbfa8c 0%, #fafbfa10 60%),

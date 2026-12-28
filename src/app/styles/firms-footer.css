@@ -234,11 +234,6 @@
     opacity: 0.48;
     transform: scale(1.15);
   }
-  .ribbon-scene-compact .ribbon-field {
-    top: 30%;
-    width: 1700px;
-    transform: translate(-50%, -50%) rotate(-50deg);
-  }
   .ribbon-scene-compact .ribbon-fog {
     background: radial-gradient(
       ellipse at 50% 50%,

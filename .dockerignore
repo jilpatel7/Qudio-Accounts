@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.git
+.aws
+.codex
+.agents
+.openai
+.env*
+**/.env*
+*.tsbuildinfo
+*.tar
+*.tar.gz
+**/*.pem
+**/*.key

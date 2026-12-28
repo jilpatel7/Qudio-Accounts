@@ -7,9 +7,6 @@
     .hero-content {
       margin-top: 70px;
     }
-    .ribbon-field {
-      transform: translate(-50%, -50%) rotate(-42deg) scale(1.2);
-    }
   }
   @media (max-width: 1200px) {
     .header {
@@ -164,10 +161,6 @@
     .hero-bottom {
       left: 36px;
       right: 36px;
-    }
-    .ribbon-field {
-      width: 1300px;
-      transform: translate(-50%, -50%) rotate(-42deg) scale(0.9);
     }
     .product-tabs button {
       font-size: 0.8125rem;

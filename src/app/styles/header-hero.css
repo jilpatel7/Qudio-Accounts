@@ -28,14 +28,14 @@
     width: min(1180px, calc(100% - 96px));
     height: 84px;
     padding: 16px 28px 16px 30px;
-    background: #ffffff9c;
+    background: #ffffffed;
     border: 1px solid #ffffffdf;
     border-radius: 20px;
     box-shadow:
       0 10px 45px #1f3c3010,
       inset 0 0 0 1px #ffffff28;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .desktop-nav {
     display: flex;
@@ -181,137 +181,35 @@
     z-index: -1;
     pointer-events: none;
     isolation: isolate;
+    background: #fafbfa url("/media/ribbons-still-v1.webp") center / cover no-repeat;
   }
-  .ribbon-field {
-    position: absolute;
-    width: 1450px;
-    height: 1400px;
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%) rotate(-42deg);
-    filter: blur(0.7px);
-    opacity: 0.67;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 5%,
-      #000 28%,
-      #000 70%,
-      transparent 94%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 5%,
-      #000 28%,
-      #000 70%,
-      transparent 94%
-    );
-  }
-  .ribbon {
-    position: absolute;
-    top: -10%;
-    height: 120%;
-    width: 210px;
-    display: block;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        #ffffff04 0px,
-        #ffffff04 1px,
-        #0a3e3e11 1px,
-        #0a3e3e11 2px
-      ),
-      linear-gradient(
-        90deg,
-        transparent 0%,
-        #9dbdbb4d 9%,
-        #5c9296b3 30%,
-        #1a535cd9 66%,
-        #9abfba66 91%,
-        transparent 100%
-      );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 23%,
-      #000 78%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 23%,
-      #000 78%,
-      transparent 100%
-    );
-    transform-origin: center;
-    box-shadow: 30px 0 45px #0c474a0a;
-    animation: ribbon-drift 12s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  .ribbon-one {
-    left: 110px;
-    top: 14%;
-    height: 73%;
-    width: 190px;
-    animation-delay: -9s;
-    opacity: 0.7;
-  }
-  .ribbon-two {
-    left: 390px;
-    top: -15%;
-    height: 115%;
-    width: 245px;
-    animation-delay: -3s;
-  }
-  .ribbon-three {
-    left: 740px;
-    top: -4%;
-    height: 115%;
-    width: 210px;
-    animation-delay: -12s;
-    opacity: 0.88;
-  }
-  .ribbon-four {
-    left: 1050px;
-    top: -18%;
-    height: 108%;
-    width: 245px;
-    animation-delay: -6s;
-    opacity: 0.85;
-  }
-  .ribbon-five {
-    left: 1380px;
-    top: -5%;
+  .ribbon-video {
+    width: 100%;
     height: 100%;
-    width: 150px;
-    animation-delay: -14s;
-    opacity: 0.6;
-  }
-  .ribbon-grain {
-    position: absolute;
-    inset: 0;
-    opacity: 0.13;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23grain)'/%3E%3C/svg%3E");
-    mix-blend-mode: multiply;
+    display: block;
+    object-fit: cover;
   }
   .ribbon-fog {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(
-        ellipse at 50% 50%,
-        #fafbfa70 0%,
-        #fafbfa10 44%,
-        #fafbfa00 64%
-      ),
-      linear-gradient(
-        0deg,
-        #fafbfa 0%,
-        #fafbfa00 18%,
-        #fafbfa00 80%,
-        #fafbfa26 100%
-      );
   }
+  .ribbon-toggle {
+    position: absolute;
+    z-index: 2;
+    right: 24px;
+    bottom: 84px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid #cbd9d0;
+    border-radius: 20px;
+    background: #fafbfaf0;
+    color: #4b6658;
+    font-size: 0.6875rem;
+  }
+  .ribbon-toggle:hover { background: #fff; }
   .hero-content {
     position: relative;
     z-index: 1;

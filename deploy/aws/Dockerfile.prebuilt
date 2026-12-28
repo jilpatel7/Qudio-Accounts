@@ -1,0 +1,12 @@
+# Fast updates when package-lock.json is unchanged. Build and test the full
+# Linux image on the laptop first, then export its runtime files as documented.
+FROM qudio-test:latest
+USER root
+COPY package-lock.json /tmp/qudio-expected-package-lock.json
+RUN node -e "const fs=require('node:fs');require('node:assert/strict').deepEqual(fs.readFileSync('/app/package-lock.json'),fs.readFileSync('/tmp/qudio-expected-package-lock.json'));fs.rmSync('/tmp/qudio-expected-package-lock.json');fs.rmSync('/app/.next',{recursive:true,force:true});fs.rmSync('/app/public',{recursive:true,force:true});"
+COPY --chown=node:node .next /app/.next
+COPY --chown=node:node public /app/public
+COPY --chown=node:node src /app/src
+COPY --chown=node:node scripts /app/scripts
+COPY --chown=node:node next.config.ts tsconfig.json package.json package-lock.json /app/
+USER node

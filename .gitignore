@@ -5,4 +5,5 @@ out/
 .env*
 !.env.example
 *.tar.gz
+qudio-test-image.tar
 .openai/local/

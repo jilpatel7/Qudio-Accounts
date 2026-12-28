@@ -34,7 +34,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
         el.classList.add("reveal-ready");
       observer.observe(el);
     });
-    return () => observer.disconnect();
+    const ambient = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.setAttribute("data-motion-visible", String(entry.isIntersecting));
+      });
+    }, { rootMargin: "80px 0px" });
+    root.current?.querySelectorAll("main > section").forEach((section) => {
+      section.setAttribute("data-motion-visible", "false");
+      ambient.observe(section);
+    });
+    return () => {
+      observer.disconnect();
+      ambient.disconnect();
+    };
   }, []);
 
   useEffect(() => {

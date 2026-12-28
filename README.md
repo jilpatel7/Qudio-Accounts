@@ -4,7 +4,7 @@ Practice management for Indian CA firms, built with Next.js, TypeScript, Postgre
 
 ## Current scope
 
-The public website includes animated product illustrations, feature previews, workflow, billing, client portal, solo/team, and FAQ sections. Preview business records are fictional.
+The public website includes animated product illustrations, feature previews, workflow, billing, client portal, solo/team, and FAQ sections. Its hero uses a small, silent looping video with a still-image fallback; other decorative backgrounds use stills. Preview business records are fictional. See [homepage media](docs/HOMEPAGE_MEDIA.md) for asset generation and playback behavior.
 
 Real registration, email verification, sign-in, sign-out, password recovery, firm creation and mandatory staff MFA are implemented. Accounts, sessions and firm memberships persist in PostgreSQL. Verification and recovery emails reach the local Mailpit inbox. Client management, engagements, work and private document handling are implemented on the CA side. Staff/client invitations and CA operations are implemented. The client portal now uses invitation-based password setup and email/password sign-in; client-only users do not need staff MFA.
 
@@ -66,7 +66,9 @@ Auth table definitions were generated from Better Auth 1.7.29 metadata. A test c
 
 ## Runtime and deployment
 
-This is now a server-capable Next.js application, not a static export. Use `npm.cmd run build` and `npm.cmd start` on an appropriate Node.js host. The old `out/` directory is not deployable application output. `.openai/hosting.json` retains the prior Site identity only; its obsolete static-output configuration has been removed. Node-compatible application hosting is not configured yet.
+For a disposable AWS testing environment, see [the Lightsail deployment guide](docs/AWS_TEST_DEPLOYMENT.md). It includes a Docker image, private PostgreSQL, a worker and HTTPS proxy. Scheduled backups/snapshots are intentionally omitted for this test setup. Cloud provisioning and live verification must still be completed.
+
+This is now a server-capable Next.js application, not a static export. Use `npm.cmd run build` and `npm.cmd start` on an appropriate Node.js host. The old `out/` directory is not deployable application output. `.openai/hosting.json` retains the prior Site identity only; its obsolete static-output configuration has been removed. A Docker-based AWS Lightsail test deployment is configured; production hosting remains separate.
 
 Production auth requires HTTPS, a production email provider, a trusted proxy-overwritten `AUTH_CLIENT_IP_HEADER`, and blocked direct origin access. Configure the settings in `.env.example` through the deployment's secret store. Never reuse local database/auth credentials or expose Mailpit in production. Firm access enforces MFA and live membership checks. Client portal access uses separate accepted grants and rechecks active contact/business access on every request.
 

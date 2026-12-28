@@ -20,6 +20,7 @@ import { SiteShell } from "@/components/site-shell";
 import { Brand, QudioMark } from "@/components/brand";
 import { ProductShowcase } from "@/components/product-showcase";
 import { ClientPortalPreview } from "@/components/client-portal-preview";
+import { RibbonBackground } from "@/components/ribbon-background";
 
 const workflow = [
   {
@@ -67,31 +68,12 @@ const questions = [
   ],
 ];
 
-function Ribbons({ compact = false }: { compact?: boolean }) {
-  return (
-    <div
-      className={`ribbon-scene${compact ? " ribbon-scene-compact" : ""}`}
-      aria-hidden="true"
-    >
-      <div className="ribbon-field">
-        <i className="ribbon ribbon-one" />
-        <i className="ribbon ribbon-two" />
-        <i className="ribbon ribbon-three" />
-        <i className="ribbon ribbon-four" />
-        <i className="ribbon ribbon-five" />
-      </div>
-      <div className="ribbon-grain" />
-      <div className="ribbon-fog" />
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <SiteShell>
       <main id="main">
         <section id="top" className="hero">
-          <Ribbons />
+          <RibbonBackground animated />
           <div className="hero-content">
             <div className="hero-brand">
               <QudioMark />
@@ -379,7 +361,7 @@ export default function Home() {
                 </div>
               </article>
               <article className="feature-card feature-portal" data-reveal>
-                <Ribbons />
+                <RibbonBackground />
                 <div className="feature-copy">
                   <span className="icon-box">
                     <Smartphone size={21} />
@@ -653,7 +635,7 @@ export default function Home() {
         </section>
 
         <section className="closing-section">
-          <Ribbons compact />
+          <RibbonBackground compact />
           <div className="wrap closing-content" data-reveal>
             <QudioMark />
             <span className="eyebrow">YOUR NEXT CHAPTER, CONNECTED</span>
