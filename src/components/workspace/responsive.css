@@ -286,13 +286,6 @@
     .ws-header-popover:not(.ws-profile) .ws-popover {
       right: -46px;
     }
-    .ws-table-toolbar {
-      padding: 18px;
-      gap: 10px;
-    }
-    .ws-table-search {
-      flex-basis: 100%;
-    }
     .ws-table {
       min-width: 580px;
     }

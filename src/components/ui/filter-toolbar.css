@@ -1,0 +1,258 @@
+@layer components {
+  .filter-toolbar {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e4e9e2;
+    background: #fff;
+    border-radius: 12px 12px 0 0;
+    min-width: 0;
+  }
+  .pt-app .filter-toolbar {
+    border: 1px solid #e4e9e2;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .filter-toolbar-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .filter-toolbar .filter-field,
+  .filter-toolbar .op-field {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    flex: 0 1 164px;
+    min-width: 140px;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #52624d;
+  }
+  .filter-toolbar .filter-field > label,
+  .filter-toolbar .filter-field > span,
+  .filter-toolbar .op-field > span {
+    color: #52624d;
+  }
+  .filter-toolbar .filter-search {
+    flex: 1 1 240px;
+  }
+  .filter-search-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    border: 1px solid #dce4d6;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: #fff;
+    color: #7b8974;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .filter-search-control:focus-within {
+    border-color: #779666;
+    box-shadow: 0 0 0 3px #7796661a;
+  }
+  .filter-search-control .ui-input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: #334530;
+  }
+  .filter-search-control input::placeholder {
+    color: #85907e;
+  }
+  .filter-toolbar .ui-select-trigger,
+  .filter-toolbar .op-picker,
+  .filter-toolbar .filter-field > .ui-input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #dce4d6;
+    border-radius: 8px;
+    background: #fff;
+    color: #42563b;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .filter-toolbar .op-field:has(.op-picker) > span {
+    padding-right: 78px;
+  }
+  .filter-toolbar .op-field > .op-text-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+  .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .filter-toolbar .ws-button,
+  .filter-toolbar .filter-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+  .filter-toolbar .ui-button-primary {
+    background: #34553e;
+    border-color: #34553e;
+    color: #fff;
+    box-shadow: none;
+  }
+  .filter-toolbar .ui-button-primary:hover {
+    background: #284630;
+  }
+  .filter-toolbar .ui-button-secondary {
+    background: #fff;
+    border-color: #dce4d6;
+    color: #52624d;
+  }
+  .filter-toolbar .ui-button-secondary:hover,
+  .filter-toolbar .filter-clear:hover {
+    background: #f4f7f1;
+    border-color: #cbd8c2;
+  }
+  .filter-toolbar .filter-clear {
+    color: #66745e;
+    background: transparent;
+  }
+  .filter-toolbar :is(button, a, input):focus-visible {
+    outline: 2px solid #779666;
+    outline-offset: 3px;
+  }
+  .filter-toolbar .filter-search-control input:focus-visible {
+    outline: none;
+  }
+  .filter-more-chevron {
+    transition: transform 180ms ease;
+  }
+  .filter-more[data-state="open"] .filter-more-chevron {
+    transform: rotate(180deg);
+  }
+  .filter-active-count {
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: #eaf2e2;
+    color: #3b5e2c;
+    font-size: 0.6875rem;
+  }
+  .filter-advanced {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 180ms ease, opacity 180ms ease, visibility 180ms ease;
+  }
+  .filter-advanced[data-state="open"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+  .filter-advanced-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .filter-advanced-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #e6ecdf;
+    border-radius: 9px;
+    background: #f8faf6;
+  }
+  .filter-toolbar .op-checkbox {
+    min-height: 40px;
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  .filter-summary {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: #718069;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .filter-toolbar {
+      padding: 18px;
+    }
+    .filter-toolbar .filter-search {
+      flex-basis: 100%;
+    }
+    .filter-toolbar .filter-field,
+    .filter-toolbar .op-field {
+      flex-grow: 1;
+    }
+    .filter-actions {
+      flex-grow: 1;
+      justify-content: flex-end;
+    }
+  }
+  @media (max-width: 540px) {
+    .filter-toolbar {
+      padding: 16px;
+    }
+    .filter-toolbar-main {
+      gap: 14px 10px;
+    }
+    .filter-actions {
+      flex-basis: 100%;
+      margin: 2px 0 0;
+    }
+    .filter-actions > * {
+      flex: 1;
+    }
+    .filter-advanced-fields {
+      padding: 14px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-toolbar *, .filter-toolbar *::before, .filter-toolbar *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

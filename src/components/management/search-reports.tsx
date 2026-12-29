@@ -8,7 +8,8 @@ import {
   EmptyRecords,
   Table,
 } from "@/components/operations/list-shell";
-import { Input, Badge } from "@/components/ui/controls";
+import { Badge } from "@/components/ui/controls";
+import { FilterDateField, FilterToolbar } from "@/components/ui/filter-toolbar";
 import { RecordPicker } from "@/components/operations/fields";
 import { formatOperationDate } from "@/lib/operations";
 import { money } from "@/lib/billing";
@@ -60,38 +61,29 @@ export async function ReportsView({
             </Link>
           )}
         </div>
-        <form className="ws-table-toolbar" action={base}>
-          <input
-            type="hidden"
-            name="view"
-            value={collections ? "collections" : "work"}
-          />
+        <FilterToolbar
+          key={JSON.stringify(search)}
+          action={base}
+          resetHref={`${base}?view=${collections ? "collections" : "work"}`}
+          preserve={{ view: collections ? "collections" : "work" }}
+        >
           {!collections && (
             <>
-              <label className="op-field">
-                From
-                <Input name="from" type="date" defaultValue={work.from} />
-              </label>
-              <label className="op-field">
-                To
-                <Input name="to" type="date" defaultValue={work.to} />
-              </label>
+              <FilterDateField name="from" label="From date" value={work.from} />
+              <FilterDateField name="to" label="To date" value={work.to} />
             </>
           )}
           <RecordPicker
             firmId={firmId}
             type="clients"
             name="clientId"
-            label="Client (optional)"
-            initial={
-              typeof search.clientId === "string" && search.clientId
-                ? { id: search.clientId, label: "Selected client" }
-                : undefined
-            }
+            label="Client"
+            initial={typeof search.clientId === "string" && search.clientId
+              ? { id: search.clientId, label: "Selected client" }
+              : undefined}
             optional
           />
-          <button className="ws-button ws-button-white">Apply</button>
-        </form>
+        </FilterToolbar>
       </section>
       <div className="op-section-heading">
         <p>

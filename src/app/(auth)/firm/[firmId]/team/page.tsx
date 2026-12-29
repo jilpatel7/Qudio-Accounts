@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ChevronDown,
   ContactRound,
   Search,
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
+import { FilterSelect, FilterToolbar } from "@/components/ui/filter-toolbar";
 import { MemberForm } from "@/components/management/actions";
 import { InvitationList } from "@/components/management/invitation-list";
 import { firmTeam } from "@/server/dashboard";
@@ -65,41 +65,19 @@ export default async function TeamPage({
             2FA optional
           </span>
         </div>
-        <form className="ws-table-toolbar" method="get" action={base}>
-          <div className="ws-table-search">
-            <Search size={17} />
-            <label className="ws-visually-hidden" htmlFor="team-search">
-              Search team members
-            </label>
-            <input
-              id="team-search"
-              name="q"
-              placeholder="Search by name or email"
-              defaultValue={data.query}
-              maxLength={80}
-            />
-          </div>
-          <div className="ws-select">
-            <label className="ws-visually-hidden" htmlFor="team-role">
-              Filter by role
-            </label>
-            <select id="team-role" name="role" defaultValue={data.role}>
-              <option value="">All roles</option>
-              <option value="owner">Owner</option>
-              <option value="admin">Admin</option>
-              <option value="member">Employee</option>
-            </select>
-            <ChevronDown size={15} />
-          </div>
-          <button className="ws-button ws-button-white" type="submit">
-            Apply
-          </button>
-          {(data.query || data.role) && (
-            <Link className="ws-clear-filter" href={base}>
-              Clear
-            </Link>
-          )}
-        </form>
+        <FilterToolbar
+          key={JSON.stringify([data.query, data.role])}
+          action={base}
+          resetHref={base}
+          search={{ value: data.query, label: "Search team", placeholder: "Search by name or email", maxLength: 80 }}
+        >
+          <FilterSelect
+            name="role"
+            label="Role"
+            value={data.role}
+            options={{ "": "All roles", owner: "Owner", admin: "Admin", member: "Employee" }}
+          />
+        </FilterToolbar>
         <div className="ws-table-wrap">
           <table className="ws-table">
             <caption className="ws-visually-hidden">

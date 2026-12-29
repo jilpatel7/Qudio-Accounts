@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, Plus, Search, UserRound, UsersRound } from "lucide-react";
+import { Building2, Plus, UserRound, UsersRound } from "lucide-react";
 import { clientDirectory } from "@/server/clients/pages";
 import type { ClientSearch } from "@/server/clients/reads";
-import { ClientTypeFilter } from "@/components/clients/client-type-filter";
+import { FilterSelect, FilterToolbar } from "@/components/ui/filter-toolbar";
 import { initials } from "@/components/workspace/modules";
 export const metadata: Metadata = { title: "Clients | Qudio Accounts" };
 export default async function ClientsPage({
@@ -63,36 +63,20 @@ export default async function ClientsPage({
             </Link>
           ))}
         </div>
-        <form
+        <FilterToolbar
           key={JSON.stringify([data.query, data.kind, data.status])}
-          className="ws-table-toolbar"
-          method="get"
           action={base}
+          resetHref={`${base}?${new URLSearchParams({ status: data.status })}`}
+          preserve={{ status: data.status }}
+          search={{ value: data.query, label: "Search clients", placeholder: "Search name, PAN or GSTIN" }}
         >
-          <input type="hidden" name="status" value={data.status} />
-          <div className="ws-table-search">
-            <Search size={17} />
-            <label className="ws-visually-hidden" htmlFor="client-search">
-              Search clients by name, PAN or GSTIN
-            </label>
-            <input
-              id="client-search"
-              name="q"
-              placeholder="Search name, PAN or GSTIN"
-              defaultValue={data.query}
-              maxLength={100}
-            />
-          </div>
-          <ClientTypeFilter value={data.kind} />
-          <button className="ws-button ws-button-white" type="submit">
-            Apply
-          </button>
-          {(data.query || data.kind) && (
-            <Link className="ws-clear-filter" href={base}>
-              Clear
-            </Link>
-          )}
-        </form>
+          <FilterSelect
+            name="kind"
+            label="Client type"
+            value={data.kind}
+            options={{ "": "All types", business: "Business", individual: "Individual" }}
+          />
+        </FilterToolbar>
         {data.records.length ? (
           <div className="ws-table-wrap">
             <table className="ws-table cl-directory-table">

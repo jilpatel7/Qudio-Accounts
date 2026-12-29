@@ -19,64 +19,6 @@
     margin-left: 6px;
     vertical-align: middle;
   }
-  .ws-table-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 24px;
-  }
-  .ws-table-search {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 180px;
-    flex: 1;
-    color: #607150;
-    border: 1px solid #dce6d2;
-    border-radius: 7px;
-    padding: 9px 12px;
-    background: #fcfdf9;
-  }
-  .ws-table-search input {
-    width: 100%;
-    min-width: 0;
-    background: transparent;
-    border: 0;
-    font: inherit;
-    font-size: 0.875rem;
-    color: #52723d;
-  }
-  .ws-table-search input::placeholder {
-    color: #627156;
-  }
-  .ws-select {
-    position: relative;
-  }
-  .ws-select select {
-    appearance: none;
-    font: inherit;
-    font-size: 0.875rem;
-    border: 1px solid #dce6d2;
-    color: #60764e;
-    background: #fff;
-    border-radius: 7px;
-    padding: 10px 35px 10px 13px;
-    min-height: 41px;
-  }
-  .ws-select svg {
-    position: absolute;
-    right: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: #627252;
-  }
-  .ws-clear-filter {
-    font-size: 0.875rem;
-    color: #62764f;
-    padding: 6px;
-  }
   .ws-table-wrap {
     width: 100%;
     overflow-x: auto;

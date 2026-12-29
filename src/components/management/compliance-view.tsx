@@ -2,7 +2,8 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { complianceCalendar, deadlineDetails } from "@/server/compliance";
 import { operationPage } from "@/server/operations/pages";
-import { Badge, Input } from "@/components/ui/controls";
+import { FilterDateField, FilterToolbar } from "@/components/ui/filter-toolbar";
+import { Badge } from "@/components/ui/controls";
 import {
   ListHeading,
   Table,
@@ -72,26 +73,16 @@ export async function ComplianceView({
             List
           </Link>
         </div>
-        <form action={base} className="ws-table-toolbar">
-          <label className="op-field">
-            Month
-            <Input
-              name="month"
-              type="month"
-              defaultValue={data.month}
-              required
-            />
-          </label>
-          <input
-            type="hidden"
-            name="view"
-            value={data.calendar ? "month" : "list"}
-          />
-          <button className="ws-button ws-button-white">Show month</button>
-          <span className="op-muted">
-            {data.total} events &middot; Filing / statutory / internal target
-          </span>
-        </form>
+        <FilterToolbar
+          key={JSON.stringify([data.month, data.calendar])}
+          action={base}
+          resetHref={`${base}?view=${data.calendar ? "month" : "list"}`}
+          preserve={{ view: data.calendar ? "month" : "list" }}
+          submitLabel="Show month"
+          summary={`${data.total} events / Filing / statutory / internal target`}
+        >
+          <FilterDateField name="month" label="Month" type="month" value={data.month} required />
+        </FilterToolbar>
         {data.calendar ? (
           <>
             <div className="ca-calendar-scroll">

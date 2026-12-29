@@ -324,29 +324,6 @@
   display: flex;
   gap: 24px;
 }
-.pt-search {
-  margin: 0 0 24px;
-  max-width: 480px;
-}
-.pt-search label {
-  display: block;
-  color: #718278;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-.pt-search > div {
-  display: flex;
-  gap: 10px;
-}
-.pt-search input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid #cfddd2;
-  background: white;
-  border-radius: 8px;
-  padding: 10px;
-  font: inherit;
-}
 .pt-preference label {
   display: flex;
   align-items: center;

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Search, FolderOpen, ArrowRight } from "lucide-react";
+import { FolderOpen, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { RecordPicker, SelectField } from "./fields";
+import { RecordPicker } from "./fields";
+import { FilterSelect, FilterToolbar } from "@/components/ui/filter-toolbar";
 import type { OperationSearch } from "@/server/operations/reads";
 export function pageLink(
   base: string,
@@ -48,89 +49,47 @@ export function ListFilters({
   extras?: ReactNode;
   clientFilter?: string;
 }) {
+  const preserveKeys = ["view", "engagementId", "workId", "requestId", "kind", "tab", ...(!clientFilter ? ["clientId"] : [])];
+  const preserve = Object.fromEntries(
+    Object.entries(search).filter((entry): entry is [string, string] =>
+      preserveKeys.includes(entry[0]) && typeof entry[1] === "string",
+    ),
+  );
+  const advancedActiveCount = ["priority", "due", "mine", "includeArchived"].filter(
+    (key) => typeof search[key] === "string" && search[key] && !["all", "false"].includes(String(search[key])),
+  ).length;
   return (
-    <form
-      action={base}
-      method="get"
-      className="ws-table-toolbar op-filters"
+    <FilterToolbar
       key={JSON.stringify(search)}
+      action={base}
+      resetHref={pageLink(base, preserve, {})}
+      preserve={preserve}
+      search={{ value: typeof search.q === "string" ? search.q : "", placeholder: "Search by name or client" }}
+      advanced={extras}
+      advancedActiveCount={advancedActiveCount}
     >
-      {[
-        "clientId",
-        "engagementId",
-        "workId",
-        "requestId",
-        "view",
-        "kind",
-        "tab",
-      ].map(
-        (key) =>
-          !(clientFilter && key === "clientId") &&
-          typeof search[key] === "string" && (
-            <input type="hidden" key={key} name={key} value={search[key]} />
-          ),
-      )}
-      <div className="ws-table-search">
-        <Search size={17} />
-        <input
-          name="q"
-          aria-label="Search records"
-          placeholder="Search by name or client"
-          maxLength={100}
-          defaultValue={typeof search.q === "string" ? search.q : ""}
-        />
-      </div>
       {clientFilter && (
         <RecordPicker
-          key={String(search.clientId)}
           firmId={clientFilter}
           type="clients"
           name="clientId"
           label="Client"
           optional
-          initial={
-            typeof search.clientId === "string" && search.clientId
-              ? { id: search.clientId, label: "Selected client" }
-              : undefined
-          }
+          initial={typeof search.clientId === "string" && search.clientId
+            ? { id: search.clientId, label: "Selected client" }
+            : undefined}
         />
       )}
-      <SelectField
+      <FilterSelect
         label="Status"
         name="status"
         value={typeof search.status === "string" ? search.status : "all"}
         options={{ all: "All statuses", ...statuses }}
       />
-      {extras}
-      <button className="ws-button ws-button-white" type="submit">
-        Apply
-      </button>
-      <Link
-        className="op-text-link"
-        href={pageLink(
-          base,
-          Object.fromEntries(
-            Object.entries(search).filter(
-              ([key]) =>
-                [
-                  "view",
-                  "engagementId",
-                  "workId",
-                  "requestId",
-                  "kind",
-                  "tab",
-                ].includes(key) ||
-                (!clientFilter && key === "clientId"),
-            ),
-          ),
-          {},
-        )}
-      >
-        Reset
-      </Link>
-    </form>
+    </FilterToolbar>
   );
 }
+
 export function EmptyRecords({
   title,
   description,

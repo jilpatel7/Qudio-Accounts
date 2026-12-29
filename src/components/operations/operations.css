@@ -12,24 +12,6 @@
   .op-page-heading .op-heading-actions {
     flex-shrink: 0;
   }
-  .op-filters {
-    align-items: flex-end;
-    border-bottom: 1px solid #e7ecdf;
-  }
-  .op-filters .op-field {
-    gap: 5px;
-    width: auto;
-    font-size: 0.72rem;
-  }
-  .op-filters .op-field > span {
-    color: #5a6952;
-  }
-  .op-filters .ui-select-trigger {
-    min-width: 125px;
-  }
-  .op-filters .ws-table-search {
-    min-height: 42px;
-  }
   .op-checkbox {
     display: flex;
     align-items: center;
@@ -635,17 +617,6 @@
     .op-detail-heading {
       align-items: flex-start;
       flex-direction: column;
-    }
-    .op-filters {
-      gap: 10px;
-      padding: 16px;
-    }
-    .op-filters .ws-table-search {
-      flex-basis: 100%;
-    }
-    .op-filters .op-field {
-      flex: 1;
-      min-width: 130px;
     }
     .op-card {
       padding: 20px;

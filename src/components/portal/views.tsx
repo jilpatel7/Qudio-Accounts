@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FilterToolbar } from "@/components/ui/filter-toolbar";
 import type { PortalContext } from "@/server/portal/access";
 import {
   portalList,
@@ -204,18 +205,13 @@ export async function PortalDirectory({
               : "Follow the progress and dates your firm shares with you."
         }
       />
-      <form className="pt-search">
-        <label htmlFor="portal-search">Search shared records</label>
-        <div>
-          <input
-            id="portal-search"
-            name="q"
-            defaultValue={typeof search.q === "string" ? search.q : ""}
-            maxLength={100}
-          />
-          <button className="pt-button">Search</button>
-        </div>
-      </form>
+      <FilterToolbar
+        key={typeof search.q === "string" ? search.q : ""}
+        action={`${base}/${section}`}
+        resetHref={`${base}/${section}`}
+        submitLabel="Search"
+        search={{ value: typeof search.q === "string" ? search.q : "", label: "Search shared records", placeholder: "Search shared records..." }}
+      />
       {data.records.length ? (
         <SharedCards base={base} records={data.records} />
       ) : (
