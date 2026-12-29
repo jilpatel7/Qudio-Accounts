@@ -10,6 +10,14 @@ Real registration, email verification, sign-in, sign-out, password recovery, fir
 
 The authenticated workspace stores real client, operations, invoice and payment records. The client portal exposes explicitly shared content. Public product illustrations continue to use fictional records.
 
+## First-visit guidance
+
+First-time firm and client-portal users can take a skippable Driver.js walkthrough. It explains each available sidebar option or portal tab individually. **Help** in the header provides tour replay, current-panel explanations and a panel guide. On mobile, sidebar tour steps temporarily show the navigation rail.
+
+Overview pages include a getting-started checklist. Manager progress follows actual firm, client, engagement and work records; employee and client checklists track explored panels. Tour choices and checklist visibility are stored per user and experience in PostgreSQL, so they persist across devices. Dismissed checklists can be restored from Help.
+
+Apply migration `0010_user_onboarding` with `npm.cmd run db:migrate`. Run `npm.cmd run test:onboarding` with local services and the app running to check persistence, identity isolation, mutation validation and revoked access. See [the onboarding plan](docs/USER_ONBOARDING_PLAN.md).
+
 ## Local development
 
 Use Node.js 22.16 or later and Docker Desktop with Linux containers. On Windows use `npm.cmd` if PowerShell blocks `npm.ps1`.

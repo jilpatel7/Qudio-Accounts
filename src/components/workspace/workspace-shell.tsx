@@ -2,6 +2,11 @@
 import { WorkspaceSwitcher, type WorkspaceChoice } from "./workspace-switcher";
 import { WorkspaceSearch } from "./workspace-search";
 import {
+  OnboardingChecklist,
+  OnboardingHelp,
+  OnboardingProvider,
+} from "@/components/onboarding/onboarding";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -67,7 +72,9 @@ export function WorkspaceShell({
     ) ?? workspaceModules[0];
   const mobile = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
-  const [headerMenu, setHeaderMenu] = useState<"profile" | "activity" | null>(null);
+  const [headerMenu, setHeaderMenu] = useState<"profile" | "activity" | null>(
+    null,
+  );
   const [query, setQuery] = useState("");
   const [counts, setCounts] = useState(attentionCounts);
   useEffect(() => setCounts(attentionCounts), [attentionCounts]);
@@ -173,6 +180,7 @@ export function WorkspaceShell({
                           href={item.slug ? `${base}/${item.slug}` : base}
                           aria-label={item.label}
                           title={item.label}
+                          data-tour={`panel-${item.slug || "dashboard"}`}
                           aria-current={
                             current.slug === item.slug ? "page" : undefined
                           }
@@ -203,165 +211,180 @@ export function WorkspaceShell({
     );
   }
   return (
-    <SidebarProvider className="ws-shell">
-      <a href="#workspace-main" className="ws-skip">
-        Skip to content
-      </a>
-      <Sidebar className="ws-sidebar" id="workspace-sidebar">
-        <Link
-          className="ws-brand"
-          href={base}
-          aria-label="Qudio Accounts home"
-          title="Qudio Accounts"
-        >
-          <QudioMark />
-          <span>
-            Qudio <span>Accounts</span>
-          </span>
-        </Link>
-        {navigation()}
-      </Sidebar>
-      <SidebarInset className="ws-stage">
-        <header className="ws-topbar">
-          <div className="ws-breadcrumb">
-            <SidebarTrigger />
-            <button
-              className="ws-icon-button ws-menu-toggle"
-              type="button"
-              aria-label="Open navigation"
-              onClick={() => mobile.current?.showModal()}
-            >
-              <Menu size={21} />
-            </button>
-            <span>Workspace</span>
-            <ChevronRight size={14} />
-            <strong>{current.label}</strong>
-          </div>
-          <div className="ws-topbar-actions">
-            <button
-              type="button"
-              className="ws-search-trigger"
-              onClick={openSearch}
-            >
-              <Search size={16} />
-              <span>Search your workspace...</span>
-              <kbd>Ctrl K</kbd>
-            </button>
-            <DropdownMenu
-              modal={false}
-              open={headerMenu === "activity"}
-              onOpenChange={(open) => setHeaderMenu((current) => open ? "activity" : current === "activity" ? null : current)}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="ws-icon-button"
-                  aria-label="Workspace activity"
-                >
-                  <Bell size={19} />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="ws-activity-menu">
-                <DropdownMenuLabel className="ws-activity-title">
-                  Workspace activity
-                </DropdownMenuLabel>
-                <DropdownMenuItem asChild>
-                  <Link href={`${base}/notifications`}>Open notification inbox</Link>
-                </DropdownMenuItem>
-                {activity.length ? (
-                  activity.map((item) => (
-                    <div className="ws-notification" key={item.id}>
-                      <span className="ws-small-icon">
-                        <Check size={14} />
-                      </span>
-                      <div>
-                        <strong>{item.title}</strong>
-                        <small>{item.time}</small>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <p>No workspace updates yet.</p>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <span className="ws-topbar-divider" />
-            <DropdownMenu
-              modal={false}
-              open={headerMenu === "profile"}
-              onOpenChange={(open) => setHeaderMenu((current) => open ? "profile" : current === "profile" ? null : current)}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="ws-profile-trigger"
-                  aria-label="Open profile menu"
-                >
-                  <span className="ws-avatar">{initials(account.name)}</span>
-                  <span className="ws-profile-label">
-                    <strong>{account.name}</strong>
-                    <small>{displayRole(firm.role)}</small>
-                  </span>
-                  <ChevronDown size={14} />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="ws-profile-menu">
-                <DropdownMenuLabel className="ws-profile-identity">
-                  <strong>{account.name}</strong>
-                  <span className="ws-account-email">{account.email}</span>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href={`${base}/settings`}>Firm settings</Link>
-                </DropdownMenuItem>
-                <SignOutButton menuItem />
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
-        <main id="workspace-main" className="ws-content" tabIndex={-1}>
-          {children}
-        </main>
-        <footer className="ws-footer">
-          <span>
-            Qudio Accounts <span aria-hidden="true">/</span> A clearer way to
-            run your practice.
-          </span>
-        </footer>
-      </SidebarInset>
-      <dialog
-        className="ws-mobile-menu"
-        ref={mobile}
-        aria-label="Firm navigation"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) mobile.current?.close();
-        }}
-      >
-        <div className="ws-mobile-inner">
-          <div className="ws-mobile-heading">
-            <span className="ws-brand">
-              <QudioMark />
-              Qudio Accounts
+    <OnboardingProvider firmId={firm.id}>
+      <SidebarProvider className="ws-shell">
+        <a href="#workspace-main" className="ws-skip">
+          Skip to content
+        </a>
+        <Sidebar className="ws-sidebar" id="workspace-sidebar">
+          <Link
+            className="ws-brand"
+            href={base}
+            aria-label="Qudio Accounts home"
+            title="Qudio Accounts"
+          >
+            <QudioMark />
+            <span>
+              Qudio <span>Accounts</span>
             </span>
-            <button
-              className="ws-icon-button"
-              type="button"
-              aria-label="Close navigation"
-              onClick={() => mobile.current?.close()}
-            >
-              <X size={20} />
-            </button>
-          </div>
+          </Link>
           {navigation()}
-        </div>
-      </dialog>
-      <WorkspaceSearch
-        firmId={firm.id}
-        role={firm.role}
-        dialog={search}
-        query={query}
-        onQueryChange={setQuery}
-      />
-    </SidebarProvider>
+        </Sidebar>
+        <SidebarInset className="ws-stage">
+          <header className="ws-topbar">
+            <div className="ws-breadcrumb">
+              <SidebarTrigger />
+              <button
+                className="ws-icon-button ws-menu-toggle"
+                type="button"
+                aria-label="Open navigation"
+                data-tour="mobile-navigation"
+                onClick={() => mobile.current?.showModal()}
+              >
+                <Menu size={21} />
+              </button>
+              <span>Workspace</span>
+              <ChevronRight size={14} />
+              <strong>{current.label}</strong>
+            </div>
+            <div className="ws-topbar-actions">
+              <OnboardingHelp />
+              <button
+                type="button"
+                className="ws-search-trigger"
+                onClick={openSearch}
+              >
+                <Search size={16} />
+                <span>Search your workspace...</span>
+                <kbd>Ctrl K</kbd>
+              </button>
+              <DropdownMenu
+                modal={false}
+                open={headerMenu === "activity"}
+                onOpenChange={(open) =>
+                  setHeaderMenu((current) =>
+                    open ? "activity" : current === "activity" ? null : current,
+                  )
+                }
+              >
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="ws-icon-button"
+                    aria-label="Workspace activity"
+                  >
+                    <Bell size={19} />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="ws-activity-menu">
+                  <DropdownMenuLabel className="ws-activity-title">
+                    Workspace activity
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem asChild>
+                    <Link href={`${base}/notifications`}>
+                      Open notification inbox
+                    </Link>
+                  </DropdownMenuItem>
+                  {activity.length ? (
+                    activity.map((item) => (
+                      <div className="ws-notification" key={item.id}>
+                        <span className="ws-small-icon">
+                          <Check size={14} />
+                        </span>
+                        <div>
+                          <strong>{item.title}</strong>
+                          <small>{item.time}</small>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <p>No workspace updates yet.</p>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <span className="ws-topbar-divider" />
+              <DropdownMenu
+                modal={false}
+                open={headerMenu === "profile"}
+                onOpenChange={(open) =>
+                  setHeaderMenu((current) =>
+                    open ? "profile" : current === "profile" ? null : current,
+                  )
+                }
+              >
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="ws-profile-trigger"
+                    aria-label="Open profile menu"
+                  >
+                    <span className="ws-avatar">{initials(account.name)}</span>
+                    <span className="ws-profile-label">
+                      <strong>{account.name}</strong>
+                      <small>{displayRole(firm.role)}</small>
+                    </span>
+                    <ChevronDown size={14} />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="ws-profile-menu">
+                  <DropdownMenuLabel className="ws-profile-identity">
+                    <strong>{account.name}</strong>
+                    <span className="ws-account-email">{account.email}</span>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href={`${base}/settings`}>Firm settings</Link>
+                  </DropdownMenuItem>
+                  <SignOutButton menuItem />
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </header>
+          <main id="workspace-main" className="ws-content" tabIndex={-1}>
+            <OnboardingChecklist />
+            {children}
+          </main>
+          <footer className="ws-footer">
+            <span>
+              Qudio Accounts <span aria-hidden="true">/</span> A clearer way to
+              run your practice.
+            </span>
+          </footer>
+        </SidebarInset>
+        <dialog
+          className="ws-mobile-menu"
+          ref={mobile}
+          aria-label="Firm navigation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) mobile.current?.close();
+          }}
+        >
+          <div className="ws-mobile-inner">
+            <div className="ws-mobile-heading">
+              <span className="ws-brand">
+                <QudioMark />
+                Qudio Accounts
+              </span>
+              <button
+                className="ws-icon-button"
+                type="button"
+                aria-label="Close navigation"
+                onClick={() => mobile.current?.close()}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            {navigation()}
+          </div>
+        </dialog>
+        <WorkspaceSearch
+          firmId={firm.id}
+          role={firm.role}
+          dialog={search}
+          query={query}
+          onQueryChange={setQuery}
+        />
+      </SidebarProvider>
+    </OnboardingProvider>
   );
 }

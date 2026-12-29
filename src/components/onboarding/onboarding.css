@@ -1,0 +1,374 @@
+.ob-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #607254;
+  font-size: 0.8125rem;
+  position: relative;
+  cursor: pointer;
+}
+.ob-help-button:hover {
+  background: #f0f5e9;
+}
+.ob-help-button:focus-visible,
+.ob-checklist button:focus-visible,
+.ob-checklist a:focus-visible {
+  outline: 2px solid #779666;
+  outline-offset: 3px;
+}
+.ob-error-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ab7028;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+.ob-dialog.ui-dialog-content {
+  width: min(520px, calc(100vw - 32px));
+  padding: 30px;
+  color: #304b36;
+}
+.ob-help-dialog.ui-dialog-content {
+  width: min(680px, calc(100vw - 32px));
+}
+.ob-dialog h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 0 25px 12px 0;
+}
+.ob-dialog > p {
+  color: #6b7b61;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.ob-symbol {
+  display: inline-flex;
+  padding: 13px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #eef5e7;
+  color: #5a7845;
+}
+.ob-dialog-actions,
+.ob-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.ob-dialog .ws-button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dce6d2;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.ob-dialog .ui-button-primary {
+  background: #34553e;
+  color: #fff;
+  border-color: #34553e;
+}
+.ob-dialog .ui-button-secondary {
+  background: #fff;
+  color: #526849;
+}
+.ob-dialog .ws-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.ob-dialog .ob-fine-print {
+  margin-top: 16px;
+  font-size: 0.75rem;
+}
+.ob-error {
+  padding: 10px 12px;
+  margin-top: 14px;
+  border: 1px solid #ebd4bd;
+  background: #fff8ee;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #8b5b2e !important;
+  line-height: 1.7;
+}
+.ob-error button {
+  color: inherit;
+  text-decoration: underline;
+  background: transparent;
+  font-size: inherit;
+}
+.ob-page-help {
+  padding: 18px;
+  background: #f5f8f1;
+  border: 1px solid #e1e9d9;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+.ob-page-help > span {
+  color: #718463;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+.ob-page-help h3,
+.ob-guide h3,
+.ob-checklist-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #34553e;
+  letter-spacing: -0.02em;
+  margin: 5px 0 7px;
+}
+.ob-page-help p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: #647658;
+}
+.ob-guide {
+  margin-top: 26px;
+}
+.ob-guide > a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9eee5;
+}
+.ob-guide > a:hover strong {
+  text-decoration: underline;
+}
+.ob-guide strong,
+.ob-checklist-content strong {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: #3a5334;
+}
+.ob-guide small,
+.ob-checklist-content small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #73816a;
+  margin-top: 3px;
+}
+.ob-checklist {
+  padding: 18px 22px 22px;
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid #dfe7d8;
+  border-radius: 12px;
+}
+.ob-checklist-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.ob-checklist-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  font-size: 0.75rem;
+  background: transparent;
+  color: #6b7d5e;
+  cursor: pointer;
+}
+.ob-checklist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ob-checklist-heading p {
+  font-size: 0.75rem;
+  color: #78856f;
+  line-height: 1.6;
+}
+
+.ob-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: #edf2e8;
+  overflow: hidden;
+  margin: 15px 0;
+}
+.ob-progress > span {
+  display: block;
+  height: 100%;
+  background: #749661;
+  border-radius: inherit;
+  transition: width 180ms ease;
+}
+.ob-checklist-content ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ob-checklist-content li {
+  min-width: 0;
+}
+.ob-checklist-content li a {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px;
+  border: 1px solid #e4ebde;
+  border-radius: 9px;
+  height: 100%;
+  background: #fcfdfb;
+}
+.ob-checklist-content li a:hover {
+  border-color: #b6c8a7;
+  background: #f7faf3;
+}
+.ob-checklist-content li a > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.ob-checklist-content li a > svg {
+  margin-top: 3px;
+  color: #8b9b7e;
+}
+.ob-task-check {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 1px solid #cddbc2;
+  border-radius: 50%;
+  color: #66854e;
+  margin-top: 1px;
+}
+.ob-task-complete .ob-task-check {
+  background: #e9f2e1;
+  border-color: #c6d8b8;
+}
+.ob-help-dialog .ob-checklist-content {
+  margin-top: 26px;
+}
+.ob-help-dialog .ob-checklist-content ul {
+  grid-template-columns: 1fr;
+}
+.qudio-tour.driver-popover {
+  border: 1px solid #dce6d2;
+  border-radius: 14px;
+  padding: 22px;
+  background: #fff;
+  color: #304b36;
+  max-width: min(340px, calc(100vw - 32px));
+  min-width: min(270px, calc(100vw - 32px));
+  box-shadow: 0 18px 65px #173b2b33;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.qudio-tour .driver-popover-title {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  padding-right: 16px;
+  letter-spacing: -0.02em;
+}
+.qudio-tour .driver-popover-description {
+  color: #6b7d60;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.qudio-tour .driver-popover-progress-text {
+  color: #85937c;
+  font-size: 0.6875rem;
+}
+.qudio-tour .driver-popover-footer {
+  margin-top: 20px;
+}
+.qudio-tour .driver-popover-footer button {
+  border: 1px solid #dce6d2;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  padding: 8px 12px;
+  background: #fff;
+  color: #526849;
+  text-shadow: none;
+}
+.qudio-tour .driver-popover-footer .driver-popover-next-btn {
+  color: #fff;
+  background: #34553e;
+  border-color: #34553e;
+}
+.qudio-tour .driver-popover-close-btn {
+  color: #74866b;
+  top: 8px;
+  right: 8px;
+}
+.qudio-tour button:focus-visible {
+  outline: 2px solid #779666;
+  outline-offset: 3px;
+}
+@media (max-width: 1050px) {
+  .ob-checklist-content ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .ob-help-button > span:not(.ob-error-dot) {
+    display: none;
+  }
+  .ob-help-button {
+    padding: 7px;
+  }
+  .ob-checklist {
+    padding: 16px;
+  }
+  .ob-checklist-content ul {
+    grid-template-columns: 1fr;
+  }
+  .ob-dialog.ui-dialog-content {
+    padding: 24px;
+  }
+  .ob-dialog-actions > button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-progress > span,
+  .qudio-tour.driver-popover {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .ob-checklist,
+  .ob-help-button,
+  .driver-overlay,
+  .driver-layer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .ws-sidebar[data-tour-open="true"] {
+    display: flex;
+    width: min(254px, calc(100vw - 40px));
+    padding: 24px 16px 16px;
+    box-shadow: 12px 0 40px #173b2b20;
+  }
+}

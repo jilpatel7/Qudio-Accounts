@@ -71,6 +71,13 @@
       "when": 1797061808898,
       "tag": "0009_client_portal",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798572448631,
+      "tag": "0010_user_onboarding",
+      "breakpoints": true
     }
   ]
 }

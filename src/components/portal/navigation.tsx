@@ -4,7 +4,11 @@ import { usePathname } from "next/navigation";
 export function PortalNavigation({ base }: { base: string }) {
   const pathname = usePathname();
   return (
-    <nav className="pt-nav pt-no-print" aria-label="Client portal">
+    <nav
+      className="pt-nav pt-no-print"
+      aria-label="Client portal"
+      data-tour="portal-navigation"
+    >
       {[
         ["", "Overview"],
         ["requests", "Requests"],
@@ -18,6 +22,7 @@ export function PortalNavigation({ base }: { base: string }) {
             pathname === href || (!!path && pathname.startsWith(`${href}/`));
         return (
           <Link
+            data-tour={`portal-panel-${path || "overview"}`}
             key={path}
             href={href}
             aria-current={active ? "page" : undefined}

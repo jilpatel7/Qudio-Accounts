@@ -157,6 +157,34 @@ export async function verifyPortalBrowser({
       true,
       `The real email/password form signs a client into the portal: ${await evaluate("document.querySelector('.auth-error')?.innerText ?? location.pathname")}`,
     );
+    // First-visit guidance is optional; dismiss it before testing the portal flows.
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (
+        await evaluate(
+          "Boolean(document.querySelector('[data-onboarding-state]') && document.querySelector('[data-onboarding-state]').getAttribute('data-onboarding-state') !== 'loading')",
+        )
+      )
+        break;
+      await pause(100);
+    }
+    if (
+      await evaluate(
+        "document.querySelector('[data-onboarding-state]')?.getAttribute('data-onboarding-state') === 'unseen'",
+      )
+    ) {
+      await evaluate(
+        "[...document.querySelectorAll('.ob-dialog button')].find(button => button.textContent.trim() === 'Skip for now')?.click()",
+      );
+      for (let attempt = 0; attempt < 100; attempt++) {
+        if (
+          await evaluate(
+            "!document.querySelector('.ob-dialog[data-state=open]')",
+          )
+        )
+          break;
+        await pause(100);
+      }
+    }
     assert.equal(
       await evaluate(
         "document.documentElement.scrollWidth <= window.innerWidth",

@@ -60,6 +60,7 @@ export function WorkspaceSwitcher({
       <SelectTrigger
         ref={trigger}
         className="ws-firm-switch ws-workspace-trigger"
+        data-tour="workspace-switcher"
         aria-label={`Switch workspace. Current workspace: ${firm.name}`}
         aria-busy={pending}
         title={firm.name}
