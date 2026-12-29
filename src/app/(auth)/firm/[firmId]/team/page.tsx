@@ -62,7 +62,7 @@ export default async function TeamPage({
           </div>
           <span className="ws-badge ws-badge-green">
             <ShieldCheck size={13} />
-            MFA required
+            2FA optional
           </span>
         </div>
         <form className="ws-table-toolbar" method="get" action={base}>

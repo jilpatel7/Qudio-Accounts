@@ -1,6 +1,20 @@
 "use client";
 import { WorkspaceSwitcher, type WorkspaceChoice } from "./workspace-switcher";
 import { WorkspaceSearch } from "./workspace-search";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { AttentionCounts } from "@/server/navigation-counts";
@@ -12,7 +26,6 @@ import {
   ChevronRight,
   Menu,
   Search,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import { QudioMark } from "@/components/brand";
@@ -54,8 +67,7 @@ export function WorkspaceShell({
     ) ?? workspaceModules[0];
   const mobile = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
-  const profile = useRef<HTMLDetailsElement>(null);
-  const updates = useRef<HTMLDetailsElement>(null);
+  const [headerMenu, setHeaderMenu] = useState<"profile" | "activity" | null>(null);
   const [query, setQuery] = useState("");
   const [counts, setCounts] = useState(attentionCounts);
   useEffect(() => setCounts(attentionCounts), [attentionCounts]);
@@ -133,8 +145,7 @@ export function WorkspaceShell({
   }, []);
 
   useEffect(() => {
-    profile.current?.removeAttribute("open");
-    updates.current?.removeAttribute("open");
+    setHeaderMenu(null);
     mobile.current?.close();
     search.current?.close();
   }, [pathname]);
@@ -160,6 +171,8 @@ export function WorkspaceShell({
                       <li key={item.slug}>
                         <Link
                           href={item.slug ? `${base}/${item.slug}` : base}
+                          aria-label={item.label}
+                          title={item.label}
                           aria-current={
                             current.slug === item.slug ? "page" : undefined
                           }
@@ -186,34 +199,32 @@ export function WorkspaceShell({
             </div>
           ))}
         </nav>
-        <div className="ws-sidebar-security">
-          <ShieldCheck size={19} />
-          <div>
-            <strong>A protected workspace</strong>
-            <span>Your account has passed MFA.</span>
-          </div>
-          <Check size={14} />
-        </div>
       </>
     );
   }
   return (
-    <div className="ws-shell">
+    <SidebarProvider className="ws-shell">
       <a href="#workspace-main" className="ws-skip">
         Skip to content
       </a>
-      <aside className="ws-sidebar">
-        <Link className="ws-brand" href={base}>
+      <Sidebar className="ws-sidebar" id="workspace-sidebar">
+        <Link
+          className="ws-brand"
+          href={base}
+          aria-label="Qudio Accounts home"
+          title="Qudio Accounts"
+        >
           <QudioMark />
           <span>
             Qudio <span>Accounts</span>
           </span>
         </Link>
         {navigation()}
-      </aside>
-      <div className="ws-stage">
+      </Sidebar>
+      <SidebarInset className="ws-stage">
         <header className="ws-topbar">
           <div className="ws-breadcrumb">
+            <SidebarTrigger />
             <button
               className="ws-icon-button ws-menu-toggle"
               type="button"
@@ -236,18 +247,27 @@ export function WorkspaceShell({
               <span>Search your workspace...</span>
               <kbd>Ctrl K</kbd>
             </button>
-            <details className="ws-header-popover" ref={updates}>
-              <summary
-                className="ws-icon-button"
-                aria-label="Workspace activity"
-              >
-                <Bell size={19} />
-              </summary>
-              <div className="ws-popover">
-                <h2>Workspace activity</h2>
-                <Link className="op-text-link" href={`${base}/notifications`}>
-                  Open notification inbox
-                </Link>
+            <DropdownMenu
+              modal={false}
+              open={headerMenu === "activity"}
+              onOpenChange={(open) => setHeaderMenu((current) => open ? "activity" : current === "activity" ? null : current)}
+            >
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="ws-icon-button"
+                  aria-label="Workspace activity"
+                >
+                  <Bell size={19} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="ws-activity-menu">
+                <DropdownMenuLabel className="ws-activity-title">
+                  Workspace activity
+                </DropdownMenuLabel>
+                <DropdownMenuItem asChild>
+                  <Link href={`${base}/notifications`}>Open notification inbox</Link>
+                </DropdownMenuItem>
                 {activity.length ? (
                   activity.map((item) => (
                     <div className="ws-notification" key={item.id}>
@@ -263,26 +283,40 @@ export function WorkspaceShell({
                 ) : (
                   <p>No workspace updates yet.</p>
                 )}
-              </div>
-            </details>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <span className="ws-topbar-divider" />
-            <details className="ws-header-popover ws-profile" ref={profile}>
-              <summary>
-                <span className="ws-avatar">{initials(account.name)}</span>
-                <span className="ws-profile-label">
+            <DropdownMenu
+              modal={false}
+              open={headerMenu === "profile"}
+              onOpenChange={(open) => setHeaderMenu((current) => open ? "profile" : current === "profile" ? null : current)}
+            >
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="ws-profile-trigger"
+                  aria-label="Open profile menu"
+                >
+                  <span className="ws-avatar">{initials(account.name)}</span>
+                  <span className="ws-profile-label">
+                    <strong>{account.name}</strong>
+                    <small>{displayRole(firm.role)}</small>
+                  </span>
+                  <ChevronDown size={14} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="ws-profile-menu">
+                <DropdownMenuLabel className="ws-profile-identity">
                   <strong>{account.name}</strong>
-                  <small>{displayRole(firm.role)}</small>
-                </span>
-                <ChevronDown size={14} />
-              </summary>
-              <div className="ws-popover ws-profile-menu">
-                <strong>{account.name}</strong>
-                <span className="ws-account-email">{account.email}</span>
-                <Link href={`${base}/settings`}>Firm settings</Link>
-                <Link href="/onboarding/security">Account security</Link>
-                <SignOutButton />
-              </div>
-            </details>
+                  <span className="ws-account-email">{account.email}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href={`${base}/settings`}>Firm settings</Link>
+                </DropdownMenuItem>
+                <SignOutButton menuItem />
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </header>
         <main id="workspace-main" className="ws-content" tabIndex={-1}>
@@ -293,12 +327,8 @@ export function WorkspaceShell({
             Qudio Accounts <span aria-hidden="true">/</span> A clearer way to
             run your practice.
           </span>
-          <Link href="/onboarding/security">
-            <ShieldCheck size={14} />
-            Account security
-          </Link>
         </footer>
-      </div>
+      </SidebarInset>
       <dialog
         className="ws-mobile-menu"
         ref={mobile}
@@ -332,6 +362,6 @@ export function WorkspaceShell({
         query={query}
         onQueryChange={setQuery}
       />
-    </div>
+    </SidebarProvider>
   );
 }

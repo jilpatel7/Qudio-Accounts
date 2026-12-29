@@ -7,7 +7,7 @@ import { firm } from "../db/firm-schema";
 import { client, clientContact, clientEvent } from "../db/client-schema";
 import { accessInvitation, clientGrant } from "../db/access-schema";
 import { mailJob } from "../db/queue-schema";
-import { AccessError, requireAccount, requireMfaSession } from "../access";
+import { AccessError, requireAccount, requireWorkspaceSession } from "../access";
 import { getServerConfig } from "../config";
 import { objectInput, inputVersion } from "@/lib/client-validation";
 import { operationText, opaqueId } from "@/lib/operations";
@@ -347,7 +347,7 @@ export async function invitationReview(headers: Headers, token: string) {
 }
 export async function acceptInvitation(headers: Headers, token: string) {
   const review = await invitationReview(headers, token);
-  if (review.record.kind === "staff") await requireMfaSession(headers);
+  if (review.record.kind === "staff") await requireWorkspaceSession(headers);
   return getDatabase().transaction(async (tx) => {
     await tx
       .select({ id: firm.id })

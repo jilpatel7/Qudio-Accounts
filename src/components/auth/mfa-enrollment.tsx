@@ -8,13 +8,18 @@ import { RecoveryCodes } from "./recovery-codes";
 
 type Enrollment = { totpURI: string; backupCodes: string[] };
 
-export function MfaEnrollment() {
+export function MfaEnrollment({ allowSkip = false }: { allowSkip?: boolean }) {
   const router = useRouter();
   const [pending, setPending] = useState<Enrollment | null>(null);
   const [phase, setPhase] = useState<"scan" | "verify" | "recovery">("scan");
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [signInRequired, setSignInRequired] = useState(false);
+  const skipLink = allowSkip ? (
+    <Link className="auth-text-button" href="/app">
+      Skip for now
+    </Link>
+  ) : null;
 
   const begin = useCallback(
     async (signal?: AbortSignal) => {
@@ -129,6 +134,7 @@ export function MfaEnrollment() {
             )}
           </>
         )}
+        {skipLink}
       </div>
     );
 
@@ -177,6 +183,7 @@ export function MfaEnrollment() {
         >
           I scanned the QR code
         </button>
+        {skipLink}
       </div>
     );
 
@@ -238,6 +245,7 @@ export function MfaEnrollment() {
       >
         Back to QR code
       </button>
+      {skipLink}
     </div>
   );
 }

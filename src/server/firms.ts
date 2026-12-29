@@ -4,7 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { getDatabase } from "./db";
 import { organization, member, session, rateLimit } from "./db/schema";
 import { firm, auditEvent } from "./db/firm-schema";
-import { AccessError, requireMfaSession } from "./access";
+import { AccessError, requireWorkspaceSession } from "./access";
 
 export async function listMyFirms(userId: string) {
   return getDatabase()
@@ -22,7 +22,7 @@ export async function listMyFirms(userId: string) {
 }
 
 export async function createFirstFirm(headers: Headers, input: unknown) {
-  const account = await requireMfaSession(headers);
+  const account = await requireWorkspaceSession(headers);
   if (
     !input ||
     typeof input !== "object" ||
@@ -134,7 +134,7 @@ export async function createFirstFirm(headers: Headers, input: unknown) {
 }
 
 export async function requireFirm(headers: Headers, firmId: string) {
-  const account = await requireMfaSession(headers);
+  const account = await requireWorkspaceSession(headers);
   const [workspace] = await getDatabase()
     .select({
       id: firm.id,

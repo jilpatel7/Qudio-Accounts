@@ -3,12 +3,12 @@ import { cache } from "react";
 import { requireFirm } from "./firms";
 import { headers } from "next/headers";
 import { redirect, notFound } from "next/navigation";
-import { AccessError, requireAccount, requireMfaSession } from "./access";
+import { AccessError, requireAccount, requireWorkspaceSession } from "./access";
 
 export async function pageAccount({ mfa = false }: { mfa?: boolean } = {}) {
   try {
     return mfa
-      ? await requireMfaSession(await headers())
+      ? await requireWorkspaceSession(await headers())
       : await requireAccount(await headers());
   } catch (error) {
     if (error instanceof AccessError && error.destination)

@@ -57,7 +57,7 @@ export default async function Page({
           (!account
             ? "Sign in or create an account using the email address that received this invitation."
             : record?.kind === "staff"
-              ? "Join the firm with your verified account. Staff access requires MFA."
+              ? "Join the firm with your verified account. Two-factor authentication is optional."
               : "This invitation grants access to one client business. It does not make you a staff member.")}
       </p>
       {record && <p>Invitation: {record.state}</p>}

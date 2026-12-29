@@ -4,7 +4,7 @@ import { preferences } from "@/server/settings";
 import { PreferencesForm } from "@/components/management/preferences-form";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, Check, LockKeyhole, ShieldCheck } from "lucide-react";
+import { Building2, Check, Clock3, ShieldCheck } from "lucide-react";
 import { firmPageContext } from "@/server/page-access";
 import { FirmSettingsForm } from "@/components/workspace/firm-settings-form";
 import { displayRole, initials } from "@/components/workspace/modules";
@@ -15,7 +15,8 @@ export default async function SettingsPage({
   params: Promise<{ firmId: string }>;
 }) {
   const { firmId } = await params;
-  const { workspace } = await firmPageContext(firmId);
+  const { workspace, account } = await firmPageContext(firmId);
+  const twoFactorEnabled = account.user.twoFactorEnabled === true;
   const canManage = ["owner", "admin"].includes(workspace.role);
   return (
     <>
@@ -75,21 +76,38 @@ export default async function SettingsPage({
           </section>
           <aside className="ws-settings-aside">
             <section className="ws-panel ws-settings-security">
-              <span className="ws-toolkit-icon ws-tone-green">
-                <ShieldCheck size={24} />
-              </span>
-              <h2>Your account, protected.</h2>
-              <p>
-                Manage your authenticator and recovery codes separately from
-                firm settings.
-              </p>
-              <Link
-                className="ws-button ws-button-white"
-                href="/onboarding/security"
-              >
-                <LockKeyhole size={15} />
-                Account security
-              </Link>
+              <div className="ws-security-heading">
+                <span
+                  className={`ws-toolkit-icon ${twoFactorEnabled ? "ws-tone-green" : "ws-tone-amber"}`}
+                >
+                  <ShieldCheck size={22} />
+                </span>
+                <span
+                  className={`ws-security-status ${twoFactorEnabled ? "ws-tone-green" : "ws-tone-amber"}`}
+                >
+                  {twoFactorEnabled ? <Check size={13} /> : <Clock3 size={13} />}
+                  {twoFactorEnabled ? "Completed" : "Pending"}
+                </span>
+              </div>
+              <div className="ws-security-description">
+                <h2>Two-factor authentication</h2>
+                <p>
+                  {twoFactorEnabled
+                    ? "Your authenticator is enabled for sign-in."
+                    : "Add an extra layer of protection to your account."}
+                </p>
+              </div>
+              {!twoFactorEnabled && (
+                <div className="ws-security-actions">
+                  <Link
+                    className="ws-button ws-button-primary"
+                    href="/onboarding/security"
+                  >
+                    <ShieldCheck size={15} />
+                    Enable 2FA
+                  </Link>
+                </div>
+              )}
             </section>
             <section className="ws-panel ws-regional-card">
               <h2>Regional preferences</h2>

@@ -8,12 +8,11 @@
     }
   }
   @media (max-width: 1250px) {
-    .ws-sidebar {
-      width: 230px;
-      padding-inline: 13px;
+    .ws-shell {
+      --ws-sidebar-width: 230px;
     }
-    .ws-stage {
-      padding-left: 230px;
+    .ws-sidebar {
+      padding-inline: 13px;
     }
     .ws-topbar {
       padding-inline: 27px;
@@ -78,7 +77,57 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+  @media (min-width: 901px) {
+    .ws-shell[data-state="collapsed"] {
+      --ws-sidebar-width: 76px;
+    }
+    .ws-sidebar[data-state="collapsed"] {
+      padding-inline: 12px;
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-brand {
+      margin-inline: auto;
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-brand > span,
+    .ws-sidebar[data-state="collapsed"] .ws-workspace-current,
+    .ws-sidebar[data-state="collapsed"] .ws-workspace-trigger > svg,
+    .ws-sidebar[data-state="collapsed"] .ws-nav a > span,
+    .ws-sidebar[data-state="collapsed"] .ws-nav-soon {
+      display: none;
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-workspace-trigger {
+      min-width: 0;
+      width: 100%;
+      min-height: 52px;
+      padding: 7px;
+      justify-content: center;
+      gap: 0;
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-nav-group > p {
+      font-size: 0;
+      height: 1px;
+      margin: 0 12px 10px;
+      background: var(--ws-line);
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-nav a {
+      position: relative;
+      justify-content: center;
+      padding-inline: 0;
+      gap: 0;
+    }
+    .ws-sidebar[data-state="collapsed"] .ws-nav-count {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      min-width: 15px;
+      padding-inline: 2px;
+      font-size: 0.5625rem;
+      line-height: 1.4;
+    }
+  }
   @media (max-width: 900px) {
+    .ws-sidebar-toggle.ws-button {
+      display: none;
+    }
     .ws-sidebar {
       display: none;
     }
@@ -131,11 +180,11 @@
       gap: 9px;
     }
     .ws-profile-label,
-    .ws-profile summary > svg,
+    .ws-profile-trigger > svg,
     .ws-topbar-divider {
       display: none;
     }
-    .ws-profile summary {
+    .ws-profile-trigger {
       gap: 0;
     }
     .ws-search-trigger {

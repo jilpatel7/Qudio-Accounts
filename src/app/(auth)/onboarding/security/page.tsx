@@ -25,10 +25,16 @@ export default async function SecurityOnboardingPage() {
       description={
         state.enabled
           ? "Manage your authenticator and recovery codes."
-          : "Connect your authenticator app and verify a code to protect your account."
+          : state.previouslyEstablished
+            ? "Connect your replacement authenticator and verify a code to protect your account."
+            : "Add extra protection with an authenticator app, or skip for now and set it up later from Account security."
       }
     >
-      {state.enabled ? <SecuritySettings /> : <MfaEnrollment />}
+      {state.enabled ? (
+        <SecuritySettings />
+      ) : (
+        <MfaEnrollment allowSkip={!state.enrollmentRequired} />
+      )}
     </SecurityShell>
   );
 }

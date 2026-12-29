@@ -2,6 +2,7 @@
 import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -12,8 +13,10 @@ import "./sign-out-button.css";
 
 export function SignOutButton({
   destination = "/login",
+  menuItem = false,
 }: {
   destination?: string;
+  menuItem?: boolean;
 }) {
   const router = useRouter();
   const dialogId = useId();
@@ -43,9 +46,8 @@ export function SignOutButton({
       setBusy(false);
     }
   }
-  return (
-    <>
-      <button
+  const triggerButton = (
+    <button
         ref={trigger}
         className="button button-dark auth-submit"
         type="button"
@@ -59,7 +61,15 @@ export function SignOutButton({
         }}
       >
         Sign out
-      </button>
+    </button>
+  );
+  return (
+    <>
+      {menuItem ? (
+        <DropdownMenuItem asChild onSelect={(event) => event.preventDefault()}>
+          {triggerButton}
+        </DropdownMenuItem>
+      ) : triggerButton}
       <Dialog
         open={open}
         onOpenChange={(value) => {

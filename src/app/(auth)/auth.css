@@ -111,6 +111,15 @@
     margin-block: auto;
     padding-block: 35px;
   }
+  .auth-card:has(.auth-register-form, .auth-registration-confirmation) {
+    max-width: 680px;
+  }
+  .auth-card:has(.auth-registration-confirmation) .auth-back {
+    margin-bottom: 24px;
+  }
+  .auth-card:has(.auth-registration-confirmation) .auth-description {
+    margin-bottom: 24px;
+  }
   .auth-back {
     display: inline-block;
     font-size: 0.8125rem;
@@ -138,6 +147,16 @@
   .auth-form {
     display: grid;
     gap: 22px;
+  }
+  .auth-register-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .auth-register-form > .auth-field {
+    min-width: 0;
+  }
+  .auth-register-form > :not(.auth-field) {
+    grid-column: 1 / -1;
   }
   .auth-field {
     display: grid;
@@ -486,6 +505,13 @@
   .auth-confirmation .auth-submit {
     margin-top: 10px;
   }
+  .auth-registration-confirmation .auth-confirmation-icon {
+    margin-bottom: 16px;
+  }
+  .auth-registration-confirmation > p {
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
   .auth-text-button {
     display: block;
     background: transparent;
@@ -575,6 +601,11 @@
   @media (max-width: 760px) {
     .header-sign-in {
       display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .auth-register-form {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {

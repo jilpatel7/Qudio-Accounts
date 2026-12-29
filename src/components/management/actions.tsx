@@ -68,7 +68,7 @@ export function InviteForm({
       description={
         clientId
           ? "Only this client business is included. Client access stays separate from staff membership."
-          : "The invited person verifies their email and completes MFA before joining your team."
+          : "The invited person verifies their email before joining your team. Two-factor authentication is optional."
       }
       submit="Queue invitation"
       onSubmit={async (form) => {

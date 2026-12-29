@@ -37,6 +37,12 @@ export function AccountForm({
     setNeedsVerification(false);
     try {
       if (mode === "register") {
+        if (password !== String(data.get("confirm-password") ?? "")) {
+          setError(
+            "Passwords do not match. Please enter the same password in both fields.",
+          );
+          return;
+        }
         const name = String(data.get("name") ?? "").trim();
         if (!name || name.length > 100) {
           setError("Enter your name, up to 100 characters.");
@@ -76,7 +82,9 @@ export function AccountForm({
             "twoFactorRedirect" in result.data &&
             result.data.twoFactorRedirect
             ? "/two-factor"
-            : "/app",
+            : portal
+              ? "/app"
+              : "/onboarding/security",
         );
         router.refresh();
       }
@@ -108,7 +116,7 @@ export function AccountForm({
 
   if (registeredEmail)
     return (
-      <div className="auth-confirmation">
+      <div className="auth-confirmation auth-registration-confirmation">
         <span className="auth-confirmation-icon">
           <MailCheck size={28} />
         </span>
@@ -155,7 +163,7 @@ export function AccountForm({
         </p>
       )}
       <form
-        className="auth-form"
+        className={`auth-form${mode === "register" ? " auth-register-form" : ""}`}
         method="post"
         onSubmit={submit}
         aria-busy={busy}
@@ -186,6 +194,13 @@ export function AccountForm({
           />
         </div>
         <PasswordField newPassword={mode === "register"} />
+        {mode === "register" && (
+          <PasswordField
+            id="confirm-password"
+            label="Confirm password"
+            newPassword
+          />
+        )}
         {mode === "login" && (
           <Link className="auth-forgot" href="/forgot-password">
             Forgot password?

@@ -178,7 +178,7 @@ try {
   assert.equal(protectedPage.status, 307);
   assert.equal(
     new URL(protectedPage.headers.get("location"), origin).pathname,
-    "/onboarding/security",
+    "/onboarding/firm",
   );
   checked(
     "verified sign-in creates a protected HTTP-only session and opens the account page",

@@ -229,7 +229,7 @@ try {
   assert.equal(beforeSetup.response.status, 307);
   assert.equal(
     new URL(beforeSetup.response.headers.get("location"), origin).pathname,
-    "/onboarding/security",
+    "/onboarding/firm",
   );
   const firmBeforeMfa = await requestJSON(
     origin,
@@ -237,17 +237,13 @@ try {
     undefined,
     owner.cookies,
   );
-  assert.equal(firmBeforeMfa.response.status, 307);
-  assert.equal(
-    new URL(firmBeforeMfa.response.headers.get("location"), origin).pathname,
-    "/onboarding/security",
-  );
+  assert.equal(firmBeforeMfa.response.status, 200);
   const prematureFirm = await createFirm(
-    { name: "Too early", practiceType: "solo" },
+    { name: "", practiceType: "solo" },
     owner.cookies,
   );
-  assert.equal(prematureFirm.response.status, 403);
-  assert.equal(prematureFirm.json.code, "MFA_SETUP_REQUIRED");
+  assert.equal(prematureFirm.response.status, 400);
+  assert.equal(prematureFirm.json.code, "INVALID_FIRM_NAME");
   const setupPage = await requestJSON(
     origin,
     "/onboarding/security",
@@ -259,6 +255,30 @@ try {
   assert.ok(securityHtml.includes("security-screen"));
   assert.ok(!securityHtml.includes('class="setup-steps"'));
   assert.ok(!securityHtml.includes("Confirm your password"));
+  assert.match(securityHtml, /href="\/app"[^>]*>Skip for now<\/a>/);
+  const skipped = foreign;
+  const skippedFirm = await createFirm(
+    { name: "Firm without 2FA", practiceType: "solo" },
+    skipped.cookies,
+  );
+  assert.equal(skippedFirm.response.status, 200);
+  await startEnrollment(skipped);
+  assert.equal(
+    (await firmAPI(skippedFirm.json.firm.id, skipped.cookies)).response.status,
+    200,
+    "Preparing an unverified authenticator must still allow skipping setup",
+  );
+  for (const path of ["two-factor/disable", "two-factor/get-totp-uri"]) {
+    assert.equal(
+      (await api(path, { password: skipped.password }, skipped.cookies))
+        .response.status,
+      403,
+      "Skipping enrollment must not authorize factor management",
+    );
+  }
+  checked(
+    "users can skip 2FA and create and access a firm while factor management stays protected",
+  );
   const enrollment = await startEnrollment(owner);
   const retryEnrollment = await startEnrollment(owner);
   assert.equal(
@@ -293,7 +313,7 @@ try {
   );
   assert.ok(!firmHtml.includes('class="auth-story"'));
   checked(
-    "missing MFA is shown first, followed by a distinct signed-in firm setup layout",
+    "optional MFA setup includes a skip link and firm setup remains available",
   );
 
   const invalid = await createFirm(
@@ -583,7 +603,7 @@ try {
     "INSERT INTO member(id, organization_id, user_id, role, created_at) VALUES($1,$2,$3,'member',now())",
     [randomUUID(), id, employee.id],
   );
-  assert.equal((await firmAPI(id, employee.cookies)).response.status, 403);
+  assert.equal((await firmAPI(id, employee.cookies)).response.status, 200);
   const existingFirmEntry = await requestJSON(
     origin,
     "/app",
@@ -594,7 +614,7 @@ try {
   assert.equal(
     new URL(existingFirmEntry.response.headers.get("location"), origin)
       .pathname,
-    "/onboarding/security",
+    `/firm/${id}`,
   );
   const employeeEnrollment = await startEnrollment(employee);
   await completeEnrollment(employee, employeeEnrollment);
@@ -682,7 +702,7 @@ try {
   ]);
   assert.equal((await firmAPI(id, employee.cookies)).response.status, 404);
   checked(
-    "employees require MFA, cross-firm access is denied, and membership revocation takes effect immediately",
+    "employees can use optional MFA, cross-firm access is denied, and membership revocation takes effect immediately",
   );
 
   await api("sign-out", {}, owner.cookies);
